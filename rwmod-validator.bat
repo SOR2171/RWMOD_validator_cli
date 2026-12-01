@@ -17,5 +17,5 @@ if "%TARGET%"=="%TARGET:~0,2%\" set "TARGET=%TARGET:~0,2%/"
 
 call "%SCRIPT_DIR%gradlew.bat" -q validate -Pmod="%TARGET%"
 set "EXIT_CODE=%ERRORLEVEL%"
-if defined PREV_CP chcp %PREV_CP% >nul
+@REM if defined PREV_CP chcp %PREV_CP% >nul
 exit /b %EXIT_CODE%
