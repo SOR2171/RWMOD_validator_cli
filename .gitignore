@@ -1,0 +1,26 @@
+# Java compilation & build outputs
+*.class
+/out/
+out/
+/test_out/
+test_out/
+/build/
+build/
+/target/
+target/
+*.jar
+
+# Logs, caches & temporary files
+*.log
+*.tmp
+javac_*.txt
+sources.txt
+tmp/
+/test_work/
+
+# IDE & OS metadata
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
