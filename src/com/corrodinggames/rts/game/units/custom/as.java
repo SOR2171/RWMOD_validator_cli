@@ -29,9 +29,7 @@ import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$CachedWriter;
 import com.corrodinggames.rts.gameFramework.f;
-import com.corrodinggames.rts.gameFramework.j_.k;
 import com.corrodinggames.rts.gameFramework.utility.ab;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.Locale;
@@ -93,13 +91,6 @@ implements Cloneable {
         return as2;
     }
 
-    public static at a(int n2) {
-        for (at at2 : s.values()) {
-            if (n2 != at2.a) continue;
-            return at2;
-        }
-        return null;
-    }
 
     public static void a(j j2, as as2, at[] atArray) {
         for (at at2 : atArray) {
@@ -128,58 +119,7 @@ implements Cloneable {
         }
     }
 
-    public static void a(as as2, j j2, com.corrodinggames.rts.gameFramework.j_.as as3) throws IOException {
-        boolean bl2;
-        l l2 = j2.x;
-        boolean bl3 = bl2 = as2 != l2.cL;
-        if (!bl2) {
-            as3.a(true);
-        } else {
-            as3.a(false);
-            short s2 = 0;
-            for (Object object : t.keySet()) {
-                double d2;
-                Object object2 = (at)t.get(object);
-                double d3 = ((at)object2).a(j2, l2.cL);
-                if (d3 == (d2 = ((at)object2).a(j2, as2))) continue;
-                s2 = (short)(s2 + 1);
-            }
-            as3.a(s2);
-            int n2 = 0;
-            for (Object object2 : t.keySet()) {
-                double d4;
-                at at2 = (at)t.get(object2);
-                double d5 = at2.a(j2, l2.cL);
-                if (d5 == (d4 = at2.a(j2, as2))) continue;
-                if (s2 < ++n2) {
-                    throw new IOException("numberOfChangedFields>fieldsWritten: " + s2 + ">" + n2);
-                }
-                as3.a((short)at2.a);
-                as3.a(d4);
-                as3.a(d5);
-            }
-        }
-    }
 
-    public static void a(j j2, k k2, int n2) throws IOException {
-        l l2 = j2.x;
-        boolean bl2 = k2.e();
-        if (bl2) {
-            return;
-        }
-        int n3 = k2.v();
-        for (int i2 = 0; i2 < n3; ++i2) {
-            short s2 = k2.v();
-            double d2 = k2.h();
-            double d3 = k2.h();
-            at at2 = as.a(s2);
-            if (at2 == null) {
-                throw new IOException("Field " + s2 + " doesn't exist");
-            }
-            j2.dJ();
-            at2.a(j2, d2);
-        }
-    }
 
     public static at[] a(ab ab2, String string2, String string3, at[] atArray) {
         String string4 = ab2.b(string2, string3, (String)null);

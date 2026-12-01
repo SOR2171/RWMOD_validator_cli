@@ -13,7 +13,4 @@ public enum h {
     public static final h d = veryhigh;
     public static final h e = critical;
 
-    public final boolean a(h other) {
-        return other == null || ordinal() < other.ordinal();
-    }
 }

@@ -3,11 +3,8 @@
  */
 package com.corrodinggames.rts.game.units.custom;
 
-import android.graphics.Color;
 import android.graphics.LightingColorFilter;
 import com.corrodinggames.rts.game.f;
-import com.corrodinggames.rts.game.n;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.ag;
 import com.corrodinggames.rts.game.units.custom.az;
 import com.corrodinggames.rts.game.units.custom.bl;
@@ -15,14 +12,10 @@ import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.z;
 import com.corrodinggames.rts.gameFramework.d.c;
-import com.corrodinggames.rts.gameFramework.d.d;
 import com.corrodinggames.rts.gameFramework.d.e;
 import com.corrodinggames.rts.gameFramework.d.g;
 import com.corrodinggames.rts.gameFramework.d.h;
 import com.corrodinggames.rts.gameFramework.utility.ab;
-import com.corrodinggames.rts.gameFramework.utility.y;
-import com.corrodinggames.rts.gameFramework.w;
-import java.util.ArrayList;
 
 public class ay {
     public static final ay defaultEffectTemplate = new ay("default");
@@ -98,7 +91,6 @@ public class ay {
     public z trailEffect;
     public float trailEffectRate;
     public bl alsoPlaySound;
-    public static ArrayList fields;
 
     public ay(az az2) {
         this.builtInEffect = az2;
@@ -108,234 +100,8 @@ public class ay {
         this.name = string2;
     }
 
-    public e a(float f2, float f3, float f4, float f5, w w2, int n2, short s2) {
-        float f6;
-        float f7;
-        float f8;
-        float f9;
-        e e2;
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        if (this.spawnChance < 1.0f && com.corrodinggames.rts.gameFramework.f.c(0.0f, 1.0f) > this.spawnChance) {
-            if (n2 < 5 && this.ifSpawnFailsEmitEffects != null) {
-                this.ifSpawnFailsEmitEffects.a(f2, f3, f4, f5, w2, n2 + 1, s2);
-            }
-            return null;
-        }
-        float f10 = f2;
-        float f11 = f3;
-        float f12 = f4;
-        if (this.builtInEffect != null) {
-            e e3;
-            if (this.builtInEffect == az.a) {
-                e3 = l2.bR.a(f10, f11, f12, f5);
-            } else if (this.builtInEffect == az.b) {
-                e3 = l2.bR.b(f10, f11, f12, f5, 0);
-                if (e3 != null) {
-                    e3.G = 0.75f;
-                    e3.F = 0.75f;
-                }
-            } else if (this.builtInEffect == az.c) {
-                e3 = l2.bR.b(f10, f11, f12, f5, 0);
-            } else if (this.builtInEffect == az.d) {
-                e3 = l2.bR.c(f10, f11, f12, f5, 0);
-            } else if (this.builtInEffect == az.e) {
-                e3 = l2.bR.d(f10, f11, f12, 0);
-            } else if (this.builtInEffect == az.f) {
-                l2.bR.a(f10, f11, f12);
-                e3 = null;
-            } else if (this.builtInEffect == az.g) {
-                e3 = l2.bR.b(f10, f11, f12);
-            } else if (this.builtInEffect == az.h) {
-                com.corrodinggames.rts.gameFramework.d.f f13 = com.corrodinggames.rts.gameFramework.d.f.a(f10, f11);
-                f13.j = -6684775;
-                com.corrodinggames.rts.gameFramework.d.f f14 = com.corrodinggames.rts.gameFramework.d.f.b(f10, f11);
-                f14.a = 500.0f;
-                f14.j = -6684775;
-                l2.bR.b(h.e);
-                e e4 = l2.bR.c(f10, f11, f12, -1127220);
-                if (e4 != null) {
-                    e4.G = 0.15f;
-                    e4.F = 1.0f;
-                    e4.ar = (short)2;
-                    e4.W = e4.V = 35.0f;
-                    e4.U = 0.0f;
-                    e4.x = -13378253;
-                }
-                e3 = null;
-            } else {
-                if (this.builtInEffect == az.i) {
-                    return null;
-                }
-                throw new RuntimeException("Unhandled built-in type:" + (Object)((Object)this.builtInEffect));
-            }
-            if (e3 == null) {
-                return null;
-            }
-            e3.ar = (short)2;
-            if (w2 != null) {
-                c.a(e3, w2);
-            }
-            return e3;
-        }
-        if (!this.createWhenZoomedOut && !l2.dc) {
-            return null;
-        }
-        if (!this.createWhenOverLiquid && y.d(f10, f11)) {
-            return null;
-        }
-        if (!this.createWhenOverLand && !y.d(f10, f11)) {
-            return null;
-        }
-        if (this.createWhenOffscreen) {
-            l2.bR.b();
-        } else {
-            l2.bR.a();
-        }
-        boolean bl2 = this.showInFog;
-        boolean bl3 = false;
-        if (!bl2 && this.attachedToUnit) {
-            bl3 = true;
-            bl2 = true;
-        }
-        if ((e2 = l2.bR.b(f10, f11, f12, d.a, bl2, this.priority)) == null) {
-            return null;
-        }
-        e2.a = this;
-        e2.A = (short)(s2 + 1);
-        if (bl3 && !this.showInFog) {
-            e2.e = false;
-        }
-        e2.V = this.life;
-        e2.V += this.a(this.lifeRandom);
-        e2.W = e2.V;
-        e2.aq = this.stripIndex;
-        if (this.imageStrip != null) {
-            // empty if block
-        }
-        e2.ap = this.frameIndex;
-        if (this.frameIndexRandom != 0) {
-            e2.ap += com.corrodinggames.rts.gameFramework.f.a(-this.frameIndexRandom, this.frameIndexRandom);
-            if (e2.ap < 0) {
-                e2.ap = 0;
-            }
-        }
-        f5 += this.pivotOffset;
-        e2.Y = this.alwayStartDirAtZero ? 0.0f : (f5 += this.a(this.pivotOffsetRandom));
-        e2.Y += this.dirOffset;
-        e2.Y += this.a(this.dirOffsetRandom);
-        if (this.xOffsetAbsoluteRandom != 0.0f || this.yOffsetAbsoluteRandom != 0.0f || this.xOffsetAbsolute != 0.0f || this.yOffsetAbsolute != 0.0f) {
-            f9 = this.xOffsetAbsolute + this.a(this.xOffsetAbsoluteRandom);
-            f8 = this.yOffsetAbsolute + this.a(this.yOffsetAbsoluteRandom);
-            e2.I += f9;
-            e2.J += f8;
-        }
-        if (this.xOffsetRelativeRandom != 0.0f || this.yOffsetRelativeRandom != 0.0f || this.xOffsetRelative != 0.0f || this.yOffsetRelative != 0.0f) {
-            f9 = com.corrodinggames.rts.gameFramework.f.k(f5);
-            f8 = com.corrodinggames.rts.gameFramework.f.j(f5);
-            f7 = this.xOffsetRelative + this.a(this.xOffsetRelativeRandom);
-            f6 = this.yOffsetRelative + this.a(this.yOffsetRelativeRandom);
-            e2.I += f9 * f6 - f8 * f7;
-            e2.J += f8 * f6 + f9 * f7;
-        }
-        e2.K += this.hOffset + this.a(-this.hOffsetRandom, this.hOffsetRandom);
-        e2.an = true;
-        e2.r = true;
-        e2.ar = this.drawLayer;
-        e2.G = this.scaleFrom;
-        e2.F = this.scaleTo;
-        e2.E = this.alpha;
-        e2.x = this.color;
-        e2.B = this.cachedLightingColorFilter;
-        if (this.teamColorRatio != 0.0f && w2 != null) {
-            am am2;
-            n n3 = null;
-            if (w2 instanceof am) {
-                n3 = ((am)w2).bX;
-            }
-            if (w2 instanceof f && (am2 = ((f)w2).j) != null) {
-                n3 = am2.bX;
-            }
-            if (n3 != null) {
-                float f15 = 1.0f - this.teamColorRatio;
-                int n4 = Color.a(e2.x);
-                int n5 = (int)((float)Color.b(e2.x) * f15);
-                int n6 = (int)((float)Color.c(e2.x) * f15);
-                int n7 = (int)((float)Color.d(e2.x) * f15);
-                int n8 = n3.K();
-                n5 = (int)((float)n5 + (float)Color.b(n8) * this.teamColorRatio);
-                n6 = (int)((float)n6 + (float)Color.c(n8) * this.teamColorRatio);
-                n7 = (int)((float)n7 + (float)Color.d(n8) * this.teamColorRatio);
-                n5 = com.corrodinggames.rts.gameFramework.f.b(n5, 0, 255);
-                n6 = com.corrodinggames.rts.gameFramework.f.b(n6, 0, 255);
-                n7 = com.corrodinggames.rts.gameFramework.f.b(n7, 0, 255);
-                e2.x = Color.a(n4, n5, n6, n7);
-                if (com.corrodinggames.rts.gameFramework.l.at()) {
-                    e2.B = new LightingColorFilter(e2.x, 0);
-                }
-            }
-        }
-        if (this.fadeInTime != 0.0f) {
-            e2.s = true;
-            e2.t = this.fadeInTime;
-        }
-        e2.as = this.shadow;
-        e2.r = this.fadeOut;
-        e2.U = this.delayedStartTimer;
-        e2.U += this.a(-this.delayedStartTimerRandom, this.delayedStartTimerRandom);
-        e2.u = this.atmospheric;
-        e2.v = this.physics;
-        e2.w = this.physicsGravity;
-        e2.q = this.priority;
-        e2.P = this.xSpeedAbsolute + this.a(this.xSpeedAbsoluteRandom);
-        e2.Q = this.ySpeedAbsolute + this.a(this.ySpeedAbsoluteRandom);
-        if (this.xSpeedRelative != 0.0f || this.ySpeedRelative != 0.0f || this.xSpeedRelativeRandom != 0.0f || this.ySpeedRelativeRandom != 0.0f) {
-            float f16 = com.corrodinggames.rts.gameFramework.f.k(f5);
-            float f17 = com.corrodinggames.rts.gameFramework.f.j(f5);
-            f7 = this.xSpeedRelative + this.a(this.xSpeedRelativeRandom);
-            f6 = this.ySpeedRelative + this.a(this.ySpeedRelativeRandom);
-            e2.P += f16 * f6 - f17 * f7;
-            e2.Q += f17 * f6 + f16 * f7;
-        }
-        e2.R = this.hSpeed + this.a(this.hSpeedRandom);
-        e2.Z = this.dirSpeed + this.a(this.dirSpeedRandom);
-        if (this.animateFrameStart != this.animateFrameEnd) {
-            e2.ae = true;
-        }
-        e2.af = this.animateFrameStart;
-        if (this.animateFrameStartRandomAdd != 0) {
-            e2.af += com.corrodinggames.rts.gameFramework.f.a(0, this.animateFrameStartRandomAdd);
-        }
-        e2.ag = this.animateFrameEnd;
-        e2.ak = this.animateFrameStart;
-        e2.ah = this.animateFramePingPong;
-        e2.ai = this.animateFrameLooping;
-        e2.aj = this.animateFrameSpeed;
-        e2.aj += this.a(this.animateFrameSpeedRandom);
-        if (w2 != null && this.attachedToUnit) {
-            c.a(e2, w2);
-        }
-        if (this.alsoPlaySound != null) {
-            this.alsoPlaySound.a(f2, f3, 1.0f);
-        }
-        if (n2 < 5 && this.alsoEmitEffects != null) {
-            this.alsoEmitEffects.a(f2, f3, f4, f5, w2, n2 + 1, (short)0);
-        }
-        return e2;
-    }
 
-    public final float a(float f2) {
-        if (f2 == 0.0f) {
-            return 0.0f;
-        }
-        return com.corrodinggames.rts.gameFramework.f.c(-f2, f2);
-    }
 
-    public final float a(float f2, float f3) {
-        if (f2 == f3) {
-            return f2;
-        }
-        return com.corrodinggames.rts.gameFramework.f.c(f2, f3);
-    }
 
     public void a(l l2, ab ab2, String string2) throws bo {
         int n2;

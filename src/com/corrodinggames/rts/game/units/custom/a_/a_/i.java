@@ -3,14 +3,9 @@
  */
 package com.corrodinggames.rts.game.units.custom.a_.a_;
 
-import android.graphics.PointF;
-import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.a;
 import com.corrodinggames.rts.game.units.custom.a_.d;
-import com.corrodinggames.rts.game.units.custom.af;
 import com.corrodinggames.rts.game.units.custom.h;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
@@ -40,18 +35,5 @@ extends a {
         }
     }
 
-    @Override
-    public boolean a(j j2, s s2, PointF pointF, am am2, int n2) {
-        am am3;
-        if (this.b != null && (am3 = this.b.readUnit(j2)) != null) {
-            VariableScope variableScope = null;
-            if (this.a != null) {
-                variableScope = new VariableScope();
-                this.a.writeToMemory(variableScope, j2);
-            }
-            am3.a(af.q, j2, this.c, variableScope);
-        }
-        return true;
-    }
 }
 

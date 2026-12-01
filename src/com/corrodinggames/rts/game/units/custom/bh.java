@@ -4,7 +4,6 @@
 package com.corrodinggames.rts.game.units.custom;
 
 import android.graphics.Color;
-import android.graphics.PointF;
 import com.corrodinggames.rts.game.f;
 import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.as;
@@ -16,12 +15,10 @@ import com.corrodinggames.rts.game.units.custom.g;
 import com.corrodinggames.rts.game.units.custom.h;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.z;
-import com.corrodinggames.rts.gameFramework.j_.k;
 import com.corrodinggames.rts.gameFramework.m.e;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.m;
 import com.corrodinggames.rts.gameFramework.w;
-import java.io.IOException;
 
 public class bh
 extends com.corrodinggames.rts.game.g {
@@ -316,70 +313,7 @@ extends com.corrodinggames.rts.game.g {
         l2.fT.add(bh2);
     }
 
-    public static void a(bh bh2, com.corrodinggames.rts.gameFramework.j_.as as2) throws IOException {
-        as2.a(bh2.bj);
-        as2.c(bh2.bh);
-    }
 
-    public static com.corrodinggames.rts.game.g b(k k2) throws IOException {
-        as as2 = k2.q();
-        String string2 = k2.l();
-        if (as2 == null) {
-            return null;
-        }
-        if (!(as2 instanceof l)) {
-            com.corrodinggames.rts.gameFramework.l.b("ProjectileTemplate:readInLinkCustom: Got non CustomUnitMetadata object of:" + as2.i() + " loading real_meta");
-            return null;
-        }
-        l l2 = (l)as2;
-        bh bh2 = l2.f(string2);
-        if (bh2 == null) {
-            com.corrodinggames.rts.gameFramework.l.b("ProjectileTemplate:readInLinkCustom: Could not find projectile with name:" + string2);
-            return null;
-        }
-        return bh2;
-    }
 
-    public void a(am am2, f f2, am am3, float f3, float f4, float f5) {
-        bh bh2 = this;
-        if (am3 == null) {
-            f2.aC = true;
-            f2.n = f3;
-            f2.o = f4;
-            if (bh2.aK != 0.0f) {
-                f2.n += (float)com.corrodinggames.rts.gameFramework.f.a((w)am2, (int)(-bh2.aK * 100.0f), (int)(bh2.aK * 100.0f), 2) / 100.0f;
-                am2.bC = (int)((float)am2.bC + f2.n);
-                f2.o += (float)com.corrodinggames.rts.gameFramework.f.a((w)am2, (int)(-bh2.aK * 100.0f), (int)(bh2.aK * 100.0f), 3) / 100.0f;
-                am2.bC = (int)((float)am2.bC + f2.o);
-            }
-            f2.p = 0.0f;
-            f2.p += bh2.aL;
-        } else if (f2.m) {
-            f2.aC = true;
-            if (!bh2.J) {
-                float f6 = f2.t;
-                if (bh2.au != -1.0f) {
-                    f6 = bh2.au;
-                }
-                if (bh2.K >= 0.0f) {
-                    f6 = bh2.K;
-                }
-                PointF pointF = am3.a(f2.eo, f2.ep, f6, f2.h, f5);
-                f2.n = pointF.a;
-                f2.o = pointF.b;
-            } else {
-                f2.n = am3.eo;
-                f2.o = am3.ep;
-            }
-            f2.p = bh2.t ? am3.eq : 0.0f;
-            f2.p += bh2.aL;
-            if (bh2.aK != 0.0f) {
-                f2.n += (float)com.corrodinggames.rts.gameFramework.f.a((w)am2, (int)(-bh2.aK * 100.0f), (int)(bh2.aK * 100.0f), 2) / 100.0f;
-                f2.o += (float)com.corrodinggames.rts.gameFramework.f.a((w)am2, (int)(-bh2.aK * 100.0f), (int)(bh2.aK * 100.0f), 7) / 100.0f;
-            }
-        } else {
-            f2.l = am3;
-        }
-    }
 }
 

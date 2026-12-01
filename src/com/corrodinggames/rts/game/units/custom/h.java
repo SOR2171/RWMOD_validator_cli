@@ -36,9 +36,6 @@ public final class h {
         return true;
     }
 
-    public int b() {
-        return this.a.length;
-    }
 
     public String toString() {
         String string2 = "";

@@ -5,7 +5,6 @@ package com.corrodinggames.rts.game.units.custom;
 
 import com.corrodinggames.rts.game.units.custom.a;
 import com.corrodinggames.rts.game.units.custom.bo;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.z;
 
@@ -48,12 +47,5 @@ extends a {
         }
     }
 
-    public void a(j j2) {
-        if (this.e != null) {
-            float f2 = j2.eo;
-            float f3 = j2.ep;
-            this.e.a(f2 += this.f, f3 += this.g, j2.eq, j2.cg, j2);
-        }
-    }
 }
 

@@ -32,7 +32,6 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.UnitReference$Unit
 import com.corrodinggames.rts.game.units.custom.logicBooleans.UnitReference$UnitContextChangingContext;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.UnitReference$UnitReferenceOrUnitType;
 import com.corrodinggames.rts.game.units.custom.v;
-import com.corrodinggames.rts.game.units.t;
 import com.corrodinggames.rts.game.units.y;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.al;
@@ -55,17 +54,7 @@ implements Cloneable {
         return this.getSingleRaw((y)am2);
     }
 
-    public final am get(y y2) {
-        return this.getSingleRaw(y2);
-    }
 
-    public final am getRealUnitOnly(y y2) {
-        am am2 = this.getSingleRaw(y2);
-        if (am2 instanceof t) {
-            return null;
-        }
-        return am2;
-    }
 
     public abstract am getSingleRaw(y var1);
 

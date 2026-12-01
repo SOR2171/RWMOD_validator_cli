@@ -3,8 +3,6 @@
  */
 package com.corrodinggames.rts.game.units.custom;
 
-import android.graphics.Point;
-import android.graphics.PointF;
 import android.graphics.Rect;
 import com.corrodinggames.rts.game.units.a_.c;
 import com.corrodinggames.rts.game.units.am;
@@ -15,15 +13,12 @@ import com.corrodinggames.rts.game.units.at;
 import com.corrodinggames.rts.game.units.b;
 import com.corrodinggames.rts.game.units.custom.a_.g;
 import com.corrodinggames.rts.game.units.custom.aa;
-import com.corrodinggames.rts.game.units.custom.ab;
-import com.corrodinggames.rts.game.units.custom.ac;
 import com.corrodinggames.rts.game.units.custom.ad;
 import com.corrodinggames.rts.game.units.custom.ag;
 import com.corrodinggames.rts.game.units.custom.ay;
 import com.corrodinggames.rts.game.units.custom.az;
 import com.corrodinggames.rts.game.units.custom.ba;
 import com.corrodinggames.rts.game.units.custom.bb;
-import com.corrodinggames.rts.game.units.custom.bd;
 import com.corrodinggames.rts.game.units.custom.be;
 import com.corrodinggames.rts.game.units.custom.bh;
 import com.corrodinggames.rts.game.units.custom.bl;
@@ -49,13 +44,9 @@ import com.corrodinggames.rts.game.units.custom.v;
 import com.corrodinggames.rts.game.units.custom.x;
 import com.corrodinggames.rts.game.units.custom.z;
 import com.corrodinggames.rts.game.units.e.i;
-import com.corrodinggames.rts.game.units.y;
-import com.corrodinggames.rts.gameFramework.j_.k;
 import com.corrodinggames.rts.gameFramework.m.e;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.Iterator;
 import java.util.Locale;
 
 /*
@@ -97,14 +88,12 @@ implements as {
     public String F;
     public boolean G = true;
     public int H;
-    public String I;
     public com.corrodinggames.rts.gameFramework.i.b J;
     public String K;
     public String L;
     public String M;
     public com.corrodinggames.rts.gameFramework.utility.m<String> N = new com.corrodinggames.rts.gameFramework.utility.m<>();
     public h O;
-    public h P;
     public String Q;
     public int R;
     public int S;
@@ -221,7 +210,6 @@ implements as {
     z bZ;
     public float ca = 60.0f;
     public s cb = com.corrodinggames.rts.game.units.custom.s.a;
-    public boolean cc;
     public boolean cd;
     public boolean ce;
     public boolean cf;
@@ -438,7 +426,6 @@ implements as {
     public boolean gi;
     int gj = -1;
     String gk;
-    String gl;
     HashMap gm;
     at[] gn;
     com.corrodinggames.rts.game.units.a_.z go = new com.corrodinggames.rts.game.units.a_.z(this);
@@ -609,44 +596,16 @@ implements as {
         throw new bo("Failed to find built-in or custom effect with the name:" + string2);
     }
 
-    @Override
-    public boolean C() {
-        return this.ce;
-    }
 
-    @Override
-    public boolean w() {
-        com.corrodinggames.rts.gameFramework.l l2;
-        if (this.cg && (l2 = com.corrodinggames.rts.gameFramework.l.B()).O() && l2.bX.ay.i) {
-            return true;
-        }
-        return this.cf;
-    }
 
     @Override
     public int c() {
         return this.ch.a();
     }
 
-    @Override
-    public com.corrodinggames.rts.game.units.custom.d_.b u() {
-        return this.ch;
-    }
 
-    @Override
-    public com.corrodinggames.rts.game.units.custom.d_.b B() {
-        return this.cj;
-    }
 
-    @Override
-    public com.corrodinggames.rts.game.units.custom.d_.b d(int n2) {
-        return this.ch;
-    }
 
-    @Override
-    public float D() {
-        return this.ck;
-    }
 
     @Override
     public int g() {
@@ -658,9 +617,6 @@ implements as {
         return com.corrodinggames.rts.game.units.custom.l.a(false, this);
     }
 
-    public am a(boolean bl2) {
-        return com.corrodinggames.rts.game.units.custom.l.a(bl2, this);
-    }
 
     @Override
     public String e() {
@@ -676,59 +632,21 @@ implements as {
         return this.gk;
     }
 
-    @Override
-    public String f() {
-        if (this.gj != com.corrodinggames.rts.gameFramework.h.a.c || this.gl == null) {
-            this.gj = com.corrodinggames.rts.gameFramework.h.a.c;
-            String string2 = this.aD != null ? this.aD.b() : this.M;
-            String string3 = this.M;
-            if (this.aE != null) {
-                string3 = this.aE;
-            }
-            this.gl = com.corrodinggames.rts.gameFramework.h.a.a("units." + string3 + ".description", string2, new Object[0]);
-        }
-        return this.gl;
-    }
 
     @Override
     public boolean j() {
         return this.aH;
     }
 
-    @Override
-    public boolean k() {
-        return this.aI;
-    }
 
-    @Override
-    public boolean m() {
-        return this.fq;
-    }
 
-    @Override
-    public boolean n() {
-        return this.fr;
-    }
 
-    @Override
     public boolean l() {
         return this.fp;
     }
 
-    @Override
-    public ao o() {
-        return this.fg;
-    }
 
-    @Override
-    public boolean p() {
-        return this.aJ;
-    }
 
-    @Override
-    public be q() {
-        return this.ff;
-    }
 
     public void a(ArrayList arrayList, int n2) {
         if (this.eM != 0 && this.eT) {
@@ -795,16 +713,7 @@ implements as {
         return this.M;
     }
 
-    @Override
-    public int b(int n2) {
-        int n3 = this.c();
-        return n3;
-    }
 
-    @Override
-    public com.corrodinggames.rts.game.units.a_.z d() {
-        return this.go;
-    }
 
     public v a(String string2, String string3, String string4) {
         if (string2 == null) {
@@ -856,29 +765,8 @@ implements as {
         return v2;
     }
 
-    public static l c(int n2) {
-        int n3;
-        if (n2 >= 100 && (n3 = n2 - 100) < g.size()) {
-            l l2 = (l)g.get(n3);
-            return l2;
-        }
-        return null;
-    }
 
-    public static ArrayList s() {
-        ArrayList<Integer> arrayList = new ArrayList<Integer>();
-        int n2 = 100;
-        for (l l2 : g) {
-            arrayList.add(n2);
-            ++n2;
-        }
-        return arrayList;
-    }
 
-    @Override
-    public h x() {
-        return this.O;
-    }
 
     public bn e(String string2) {
         for (bn bn2 : this.fS) {
@@ -984,10 +872,6 @@ implements as {
         return null;
     }
 
-    @Override
-    public boolean y() {
-        return this.gr;
-    }
 
     public String t() {
         if (this.J != null) {
@@ -996,185 +880,11 @@ implements as {
         return null;
     }
 
-    public static void a(com.corrodinggames.rts.gameFramework.j_.as as2) throws IOException {
-        as2.e("customUnits");
-        as2.a(1);
-        as2.a(d.size());
-        for (l l2 : d) {
-            as2.c(l2.M);
-            as2.a(l2.H);
-            as2.a(true);
-            as2.b(l2.t());
-            long l3 = 0L;
-            if (l2.J != null && l2.J.k != 0L) {
-                l3 = l2.J.k;
-            }
-            as2.a(l3);
-            long l4 = 0L;
-            as2.a(l4);
-        }
-        as2.a("customUnits");
-    }
 
-    public static void a(ab ab2, HashMap<String, ac> hashMap) throws bd {
-        String object;
-        String object222;
-        boolean bl2;
-        ArrayList<ac> arrayList = new ArrayList<>();
-        ArrayList<ac> arrayList2 = new ArrayList<>();
-        boolean bl3 = bl2 = ab2.a == null;
-        if (!bl2) {
-            String object3;
-            for (ac acItem : hashMap.values()) {
-                if (acItem.b == 0 && acItem.d == 0 && acItem.c > 0) {
-                    arrayList.add(acItem);
-                    continue;
-                }
-                if (acItem.c <= 0 && acItem.d <= 0) continue;
-                arrayList2.add(acItem);
-            }
-            object = null;
-            object222 = "";
-            if (arrayList.size() > 0) {
-                object3 = "";
-                boolean bl4 = true;
-                for (ac ac2 : arrayList) {
-                    if (bl4) {
-                        bl4 = false;
-                    } else {
-                        object3 = object3 + ", \n";
-                    }
-                    object3 = object3 + "'" + ac2.a + "'";
-                }
-                object3 = com.corrodinggames.rts.gameFramework.f.b(object3, 200);
-                if (arrayList.size() == 1) {
-                    object = "Missing 1 mod.";
-                    object222 = "Missing mod: '" + arrayList.get(0).a + "'";
-                } else {
-                    object = "Missing " + arrayList.size() + " mods";
-                    object222 = "missing mods: " + object3;
-                }
-                object222 = object222 + "\n Required by this server.";
-                if (arrayList2.size() > 0) {
-                    object222 = object222 + "\n and " + arrayList2.size() + " mods are different.";
-                }
-            } else if (arrayList2.size() > 0) {
-                object3 = "";
-                boolean bl5 = true;
-                for (ac ac3 : arrayList2) {
-                    if (bl5) {
-                        bl5 = false;
-                    } else {
-                        object3 = object3 + ", \n";
-                    }
-                    object3 = object3 + "'" + ac3.a + "'";
-                }
-                object3 = com.corrodinggames.rts.gameFramework.f.b(object3, 200);
-                object = "Different mod data.";
-                object222 = "Different mod data for: " + object3 + " \n Check these mods are the same version as the server you are connecting to.";
-            } else {
-                com.corrodinggames.rts.gameFramework.l.e("Skipping nice message: completelyMissedMods:" + arrayList.size() + " differentMods:" + arrayList2.size());
-            }
-            if (object != null) {
-                bd bdErr = new bd(object222, "");
-                bdErr.a = object;
-                throw bdErr;
-            }
-        }
-        object = "from internal units";
-        if (ab2.a != null) {
-            object = "from mod:'" + ab2.a + "'";
-        }
-        com.corrodinggames.rts.gameFramework.i.b modFound = com.corrodinggames.rts.gameFramework.l.B().bZ.f(ab2.a);
-        if (modFound != null) {
-            object = !modFound.m() ? object + " (You seem to have this mod but it is not enabled)" : object + " (You seem to have this mod but it might be a different version)";
-        }
-        if (ab2.d == -1) {
-            throw new bd("The server requires the unit:" + ab2.b + " that was not found " + object, "");
-        }
-        throw new bd("Found unit:" + ab2.b + " but it does not match the server's copy " + object, "checksum c:" + ab2.d + " s:" + ab2.c);
-    }
 
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    public static void a(k k2) throws IOException, bd {
-        k2.b("customUnits");
-        try {
-            ArrayList<l> arrayList = new ArrayList<l>();
-            ArrayList<ab> arrayList2 = new ArrayList<>();
-            HashMap<String, ac> hashMap = new HashMap<>();
-            int n2 = k2.f();
-            boolean bl2 = false;
-            if (n2 >= 2) {
-                bl2 = k2.e();
-                k2.e();
-            }
-            int n3 = k2.f();
-            for (int i2 = 0; i2 < n3; ++i2) {
-                String object = k2.l();
-                int n4 = k2.f();
-                boolean bl3 = k2.e();
-                String string2 = k2.j();
-                long l2 = k2.i();
-                long l3 = k2.i();
-                String string3 = null;
-                if (bl2) {
-                    string3 = k2.j();
-                }
-                l l4 = null;
-                int n5 = -1;
-                l l5 = null;
-                Object object2 = c;
-                synchronized (object2) {
-                    for (l l6 : c) {
-                        if (!object.equals(l6.M)) continue;
-                        if (n4 == l6.H) {
-                            l4 = l6;
-                            continue;
-                        }
-                        l5 = l6;
-                        n5 = l6.H;
-                    }
-                }
-                ac acFound = hashMap.get(string2);
-                if (acFound == null) {
-                    acFound = new ac(string2);
-                    hashMap.put(string2, acFound);
-                }
-                if (l4 == null) {
-                    if (l5 != null) {
-                        ++acFound.d;
-                    } else {
-                        ++acFound.c;
-                    }
-                    ab ab2 = new ab();
-                    ab2.a = string2;
-                    ab2.b = object;
-                    ab2.d = n5;
-                    ab2.c = n4;
-                    ab2.f = l5;
-                    ab2.e = string3;
-                    arrayList2.add(ab2);
-                    com.corrodinggames.rts.gameFramework.l.b(ab2.a());
-                    continue;
-                }
-                ++acFound.b;
-                arrayList.add(l4);
-            }
-            if (arrayList2.size() > 0) {
-                for (ab abItem : arrayList2) {
-                    if (abItem.a != null) continue;
-                    com.corrodinggames.rts.game.units.custom.l.a(abItem, hashMap);
-                }
-                com.corrodinggames.rts.game.units.custom.l.a(arrayList2.get(0), hashMap);
-            }
-            e = arrayList;
-        }
-        finally {
-            k2.d("customUnits");
-        }
-    }
 
     public void b(as as2) {
         if (!this.fL.contains(as2) && as2 != this) {
@@ -1188,32 +898,7 @@ implements as {
         }
     }
 
-    public static l a(l l2) {
-        for (l l3 : d) {
-            if (!l2.D.equals(l3.D)) continue;
-            return l3;
-        }
-        for (l l3 : d) {
-            if (!l2.M.equals(l3.M)) continue;
-            return l3;
-        }
-        return null;
-    }
 
-    public static void A() {
-        for (am am2 : com.corrodinggames.rts.game.units.am.bF()) {
-            if (!(am2 instanceof j)) continue;
-            j j2 = (j)am2;
-            l l2 = j2.x;
-            if (d.contains(l2)) continue;
-            l l3 = com.corrodinggames.rts.game.units.custom.l.a(l2);
-            if (l3 == null) {
-                l3 = b;
-            }
-            if (l3 == null) continue;
-            j2.a(l3, false, true);
-        }
-    }
 
     public e[] a(e e2, com.corrodinggames.rts.game.o o2) {
         boolean bl2 = false;
@@ -1254,9 +939,6 @@ implements as {
         return null;
     }
 
-    public static as c(as as2) {
-        return (as)f.get(as2);
-    }
 
     public static l n(String string2) {
         for (l l2 : d) {
@@ -1328,91 +1010,8 @@ implements as {
         }
     }
 
-    @Override
-    public e z() {
-        return this.aw;
-    }
 
-    public static void F() {
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        for (l l3 : d) {
-            am am2;
-            Object object;
-            ad ad2 = l3.T;
-            if (ad2 == null) continue;
-            if (ad2 == com.corrodinggames.rts.game.units.custom.ad.a || ad2 == com.corrodinggames.rts.game.units.custom.ad.b) {
-                for (Object object2 : l2.bL.A) {
-                    object = l3.a();
-                    ((am)object).b(com.corrodinggames.rts.game.n.i);
-                    l2.bL.a(((Point)object2).a, ((Point)object2).b);
-                    ((am)object).eo = l2.bL.T;
-                    ((am)object).ep = l2.bL.U;
-                    ((am)object).eo += ((am)object).cZ();
-                    ((am)object).ep += ((am)object).da();
-                    if (ad2 == com.corrodinggames.rts.game.units.custom.ad.a && object instanceof y && ((y)(am2 = (y)object)).a((am)null, (com.corrodinggames.rts.game.n)null)) {
-                        ((am)object).ci();
-                        continue;
-                    }
-                    com.corrodinggames.rts.game.n.c((am)object);
-                }
-                continue;
-            }
-            if (ad2 == com.corrodinggames.rts.game.units.custom.ad.c || ad2 == com.corrodinggames.rts.game.units.custom.ad.d) {
-                if (ad2 == com.corrodinggames.rts.game.units.custom.ad.c) {
-                    am unitSpawn = l3.a();
-                    unitSpawn.b(com.corrodinggames.rts.game.n.i);
-                    l2.bL.b(l2.bL.i() / 2.0f, l2.bL.j() / 2.0f);
-                    unitSpawn.eo = l2.bL.T;
-                    unitSpawn.ep = l2.bL.U;
-                    unitSpawn.eo += unitSpawn.cZ();
-                    unitSpawn.ep += unitSpawn.da();
-                    com.corrodinggames.rts.game.n.c(unitSpawn);
-                }
-                if (ad2 != com.corrodinggames.rts.game.units.custom.ad.d) continue;
-                for (Object object2 : com.corrodinggames.rts.game.n.c()) {
-                    if (((com.corrodinggames.rts.game.n)object2).a(true, false) <= 0) continue;
-                    object = l3.a();
-                    ((am)object).b((com.corrodinggames.rts.game.n)object2);
-                    l2.bL.b(l2.bL.i() / 2.0f, l2.bL.j() / 2.0f);
-                    ((am)object).eo = l2.bL.T;
-                    ((am)object).ep = l2.bL.U;
-                    ((am)object).eo += ((am)object).cZ();
-                    ((am)object).ep += ((am)object).da();
-                    com.corrodinggames.rts.game.n.c((am)object);
-                }
-                continue;
-            }
-            if (ad2 == com.corrodinggames.rts.game.units.custom.ad.e) {
-                for (Object object2 : com.corrodinggames.rts.game.n.c()) {
-                    if (((com.corrodinggames.rts.game.n)object2).a(true, false) <= 0) continue;
-                    object = new PointF();
-                    com.corrodinggames.rts.gameFramework.utility.y.a((com.corrodinggames.rts.game.n)object2, (PointF)object);
-                    am2 = l3.a();
-                    am2.b((com.corrodinggames.rts.game.n)object2);
-                    l2.bL.b(((PointF)object).a, ((PointF)object).b);
-                    am2.eo = l2.bL.T;
-                    am2.ep = l2.bL.U;
-                    am2.eo += am2.cZ();
-                    am2.ep += am2.da();
-                    com.corrodinggames.rts.game.n.c(am2);
-                }
-                continue;
-            }
-            com.corrodinggames.rts.gameFramework.l.b("onNewMapSpawn unhandled: " + (Object)((Object)l3.T));
-        }
-    }
 
-    @Override
-    public int a(am am2) {
-        int n2 = 0;
-        if (this.aL > 0.0f) {
-            return (int)this.aL;
-        }
-        if (this.aJ && this.aH && am2.y() < 20) {
-            n2 += 17;
-        }
-        return n2;
-    }
 
     public void a(String string2, int n2, String string3, String string4) throws bo {
         if (this.J == null) {

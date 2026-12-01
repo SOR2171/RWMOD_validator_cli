@@ -4,7 +4,6 @@
 package com.corrodinggames.rts.game.units.custom;
 
 import com.corrodinggames.rts.game.units.custom.b_.i;
-import com.corrodinggames.rts.game.units.custom.ba;
 import com.corrodinggames.rts.game.units.custom.c;
 import com.corrodinggames.rts.game.units.custom.d;
 import com.corrodinggames.rts.game.units.custom.f;
@@ -32,9 +31,6 @@ public strictfp final class e {
         this.m = j2;
     }
 
-    public void a(f f2, int n2) {
-        this.a(f2, n2, false);
-    }
 
     public void a(f f2, int n2, boolean bl2) {
         if (f2 == null || !f2.a()) {
@@ -72,102 +68,8 @@ public strictfp final class e {
         this.e = true;
     }
 
-    public void a() {
-        if (this.a != null) {
-            boolean bl2 = true;
-            this.b(bl2);
-        }
-        this.e = false;
-        this.a = null;
-        this.j = -1;
-    }
 
-    public void b() {
-        if (this.a != null) {
-            float f2;
-            if (!this.g && (f2 = this.a.i) > 0.0f) {
-                this.g = true;
-                this.c();
-                this.h = false;
-                this.j = -1;
-                this.k = 1.0f;
-                this.l = f2;
-                return;
-            }
-            boolean bl2 = true;
-            this.b(bl2);
-        }
-        this.e = false;
-        this.a = null;
-        this.j = -1;
-    }
 
-    public void a(float f2) {
-        if (!this.e) {
-            return;
-        }
-        this.c = this.b;
-        if (this.b < 0.0f) {
-            this.b = 0.0f;
-        }
-        float f3 = this.d;
-        if (this.a != null && this.a.j != null) {
-            f3 *= this.a.j.readNumber(this.m);
-        }
-        this.b += f3 * f2;
-        if (this.h && !this.i) {
-            this.b();
-        }
-        this.i = false;
-        if (this.e) {
-            if (this.k > 0.0f) {
-                this.k -= this.l * f2;
-            } else if (this.g) {
-                this.b();
-                return;
-            }
-            if (!this.g && this.a != null) {
-                if (this.a.g) {
-                    if (this.b > this.a.n) {
-                        this.a(false);
-                        this.b = this.a.n;
-                        this.d = -1.0f;
-                    } else if (this.b < 0.0f) {
-                        this.b = 0.0f;
-                        this.d = 1.0f;
-                        if (this.f) {
-                            this.b();
-                            if (!this.g) {
-                                return;
-                            }
-                        }
-                    }
-                } else {
-                    if (this.b > this.a.n) {
-                        if (this.f) {
-                            this.a(false);
-                            this.b();
-                            if (!this.g) {
-                                return;
-                            }
-                        } else {
-                            this.a(false);
-                            this.b = 0.0f;
-                            this.d = 1.0f;
-                        }
-                    }
-                    if (this.b < 0.0f && !this.f && f3 < 0.0f) {
-                        this.b = this.a.n;
-                    }
-                }
-            }
-            boolean bl2 = false;
-            if (this.g) {
-                bl2 = true;
-            }
-            this.b(bl2);
-        }
-    }
 
     void c() {
         m m2 = this.a.l;
@@ -223,90 +125,7 @@ public strictfp final class e {
         }
     }
 
-    void a(boolean bl2) {
-        m m2 = this.a.l;
-        for (int i2 = 0; i2 < m2.size(); ++i2) {
-            c c2 = (c)m2.get(i2);
-            d d2 = c2.a;
-            if (d2 != com.corrodinggames.rts.game.units.custom.d.i) continue;
-            c2.a(this.m, this.c, this.b, bl2);
-        }
-    }
 
-    void b(boolean bl2) {
-        m m2 = this.a.l;
-        for (int i2 = 0; i2 < m2.size(); ++i2) {
-            Object object;
-            float f2;
-            c c2 = (c)m2.get(i2);
-            d d2 = c2.a;
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.a && !this.m.el && !bl2) continue;
-            if (bl2) {
-                f2 = 0.0f;
-                if (d2 == com.corrodinggames.rts.game.units.custom.d.b) {
-                    f2 = 1.0f;
-                } else if (d2 == com.corrodinggames.rts.game.units.custom.d.a) {
-                    f2 = this.m.x.Y;
-                } else if (d2 == com.corrodinggames.rts.game.units.custom.d.j) {
-                    f2 = 1.0f;
-                    ba[] axArr = this.m.x.ax;
-                    if (axArr != null && c2.b < axArr.length) {
-                        f2 = axArr[c2.b].r;
-                    }
-                }
-            } else {
-                f2 = c2.b(this.b);
-            }
-            if (this.k > 0.0f && d2 != com.corrodinggames.rts.game.units.custom.d.a) {
-                f2 = f2 * (1.0f - this.k) + this.n[i2] * this.k;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.a) {
-                this.m.a = (int)f2;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.b) {
-                this.m.c = f2;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.c) {
-                if (this.m.dT == null || c2.b >= this.m.dT.length) continue;
-                i legObj = this.m.dT[c2.b];
-                legObj.p = f2;
-                legObj.k = true;
-                legObj.o = true;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.d) {
-                if (this.m.dT == null || c2.b >= this.m.dT.length) continue;
-                i legObj = this.m.dT[c2.b];
-                legObj.q = f2;
-                legObj.k = true;
-                legObj.o = true;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.e) {
-                if (this.m.dT == null || c2.b >= this.m.dT.length) continue;
-                this.m.dT[c2.b].r = f2;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.f) {
-                if (this.m.dT == null || c2.b >= this.m.dT.length) continue;
-                this.m.dT[c2.b].d = f2;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.j) {
-                i[] dTArr = this.m.dT;
-                if (dTArr == null || c2.b >= dTArr.length) continue;
-                dTArr[c2.b].s = f2;
-                continue;
-            }
-            if (d2 == com.corrodinggames.rts.game.units.custom.d.g || d2 != com.corrodinggames.rts.game.units.custom.d.i) continue;
-            c2.a(this.m, this.c, this.b, bl2);
-        }
-    }
 
-    public boolean a(f f2) {
-        return this.e && this.a == f2;
-    }
 }
 

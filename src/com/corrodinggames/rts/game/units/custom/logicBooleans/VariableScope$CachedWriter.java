@@ -6,7 +6,6 @@ package com.corrodinggames.rts.game.units.custom.logicBooleans;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$CachedWriter$WriterElement;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$CachedWriter$WriterFactory;
-import com.corrodinggames.rts.game.units.y;
 import com.corrodinggames.rts.gameFramework.f;
 import com.corrodinggames.rts.gameFramework.utility.al;
 import com.corrodinggames.rts.gameFramework.utility.m;
@@ -16,11 +15,6 @@ import java.util.Locale;
 public class VariableScope$CachedWriter {
     m<VariableScope$CachedWriter$WriterElement> writers = new m<>();
 
-    public void writeToUnit(y y2) {
-        for (VariableScope$CachedWriter$WriterElement variableScope$CachedWriter$WriterElement : this.writers) {
-            variableScope$CachedWriter$WriterElement.writeToUnit(y2);
-        }
-    }
 
     public static VariableScope$CachedWriter create(String string2, VariableScope$CachedWriter$WriterFactory variableScope$CachedWriter$WriterFactory) throws bo {
         VariableScope$CachedWriter variableScope$CachedWriter = new VariableScope$CachedWriter();

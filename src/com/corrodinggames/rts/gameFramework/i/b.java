@@ -11,10 +11,8 @@ import com.corrodinggames.rts.gameFramework.l;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.j;
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.PrintWriter;
 import java.util.ArrayList;
 
 public class b
@@ -25,14 +23,11 @@ implements Comparable {
     public String d;
     public String e;
     public boolean f;
-    public boolean g;
-    public boolean h;
     public boolean i;
     public boolean j;
     public long k;
     boolean l;
     public boolean m;
-    public String n;
     public String o;
     public String p;
     public String q;
@@ -60,11 +55,9 @@ implements Comparable {
     public String M;
     public boolean N;
     public boolean O;
-    public int P;
     ArrayList Q = new ArrayList();
     public String R;
     public String S;
-    public String T;
     public ArrayList<String> U = new ArrayList<String>();
     public ArrayList<String> V = new ArrayList<String>();
 
@@ -92,29 +85,8 @@ implements Comparable {
         return com.corrodinggames.rts.gameFramework.f.a(string2, 40);
     }
 
-    public int d() {
-        return this.L;
-    }
 
-    public String e() {
-        return this.f();
-    }
 
-    public String f() {
-        String string2 = "";
-        if (this.u != null) {
-            string2 = string2 + this.u;
-        }
-        String string3 = "RAM:" + this.s();
-        if (this.n != null) {
-            string3 = string3 + " Storage: slow external unpacked";
-        }
-        if (com.corrodinggames.rts.gameFramework.l.at() && this.q != null && com.corrodinggames.rts.gameFramework.e.a.a(this.q) && !this.j) {
-            string3 = string3 + " Warning: slow external storage";
-        }
-        string2 = string2 + "\n (" + string3 + ")";
-        return string2;
-    }
 
     public String g() {
         if (this.y) {
@@ -123,12 +95,6 @@ implements Comparable {
         return com.corrodinggames.rts.gameFramework.e.a.e(this.q);
     }
 
-    public String h() {
-        if (this.y) {
-            return this.p;
-        }
-        return com.corrodinggames.rts.gameFramework.e.a.e(this.p);
-    }
 
     public String i() {
         File file = new File(this.g());
@@ -149,38 +115,6 @@ implements Comparable {
         }
     }
 
-    public String l() {
-        String string2 = this.S;
-        if (this.T != null) {
-            if (string2 == null) {
-                string2 = "";
-            }
-            string2 = string2 + this.T;
-        }
-        if (string2 == null && this.U.size() > 0) {
-            string2 = "";
-            int n2 = 0;
-            int n3 = 0;
-            for (String string3 : this.U) {
-                if (n3 <= 2) {
-                    string2 = string2 == null ? string3 : string2 + "\n" + string3;
-                } else {
-                    ++n2;
-                }
-                ++n3;
-            }
-            if (n2 > 0) {
-                string2 = string2 + "\n" + n2 + " more warnings...";
-            }
-        }
-        if (!(this.C && string2 == null || this.D || string2 != null)) {
-            if (string2 == null) {
-                string2 = "";
-            }
-            string2 = string2 + "Not yet loaded, reload needed";
-        }
-        return string2;
-    }
 
     public boolean m() {
         return !this.f && this.R == null;
@@ -307,27 +241,11 @@ implements Comparable {
         }
     }
 
-    public String p() {
-        String string2 = this.c("thumbnail");
-        if (string2 != null) {
-            string2 = this.i() + "/" + string2;
-            return string2;
-        }
-        return null;
-    }
 
     public ArrayList q() {
         return this.Q;
     }
 
-    public String c(String string2) {
-        String string3 = "mod";
-        ab ab2 = this.o();
-        if (ab2 == null) {
-            return null;
-        }
-        return ab2.b(string3, string2, (String)null);
-    }
 
     public void r() {
         String string2;
@@ -407,22 +325,6 @@ implements Comparable {
         return this.g() + "/steam.dat";
     }
 
-    public boolean a(long l2) {
-        this.k = l2;
-        String string2 = this.w();
-        try {
-            PrintWriter printWriter = new PrintWriter(string2);
-            printWriter.println("[steam]");
-            printWriter.println("id: " + l2);
-            printWriter.close();
-        }
-        catch (FileNotFoundException fileNotFoundException) {
-            fileNotFoundException.printStackTrace();
-            com.corrodinggames.rts.gameFramework.l.B().i("IO error: Failed to save workshop id for mod at: " + string2);
-            return false;
-        }
-        return true;
-    }
 
     public String s() {
         String string2 = "";
@@ -434,33 +336,7 @@ implements Comparable {
         com.corrodinggames.rts.gameFramework.l.e("Mod: '" + this.a() + "' - Memory use:" + this.s() + " " + (this.m() ? "" : " (disabled)"));
     }
 
-    public boolean u() {
-        com.corrodinggames.rts.gameFramework.l.e("Trying to delete mod: '" + this.a() + "'");
-        String string2 = this.h();
-        com.corrodinggames.rts.gameFramework.l.e("sourceFolder: '" + string2 + "'");
-        if (!this.v()) {
-            com.corrodinggames.rts.gameFramework.l.e("Mod: '" + this.a() + "' - Cannot be deleted");
-            return false;
-        }
-        File file = new File(string2);
-        if (!com.corrodinggames.rts.gameFramework.e.a.i(file.getAbsolutePath())) {
-            com.corrodinggames.rts.gameFramework.l.e("Mod: '" + this.a() + "' - cannot delete: Not a file");
-            return false;
-        }
-        boolean bl2 = com.corrodinggames.rts.gameFramework.e.a.b(file);
-        com.corrodinggames.rts.gameFramework.l.e("Delete result: " + bl2);
-        return bl2;
-    }
 
-    public boolean v() {
-        if (this.z) {
-            return false;
-        }
-        if (com.corrodinggames.rts.gameFramework.l.aZ && this.j) {
-            return true;
-        }
-        return com.corrodinggames.rts.gameFramework.l.at() && this.j;
-    }
 
     public int a(b b2) {
         b b3 = this;

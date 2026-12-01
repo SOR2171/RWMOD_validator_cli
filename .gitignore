@@ -6,6 +6,7 @@ out/
 test_out/
 /build/
 build/
+.gradle/
 /target/
 target/
 *.jar

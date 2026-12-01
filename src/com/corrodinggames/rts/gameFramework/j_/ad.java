@@ -21,10 +21,5 @@ public class ad {
         public boolean k = false;
     }
 
-    public boolean a() { return false; }
     public static void a(String a, String b) {}
-    public static void g(String s) {}
-    public void b() {}
-    public int R() { return 0; }
-    public int V() { return 0; }
 }

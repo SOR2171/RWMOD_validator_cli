@@ -4,7 +4,6 @@
 package com.corrodinggames.rts.game.units.custom.logicBooleans;
 
 import com.corrodinggames.rts.game.units.am;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.k;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.BooleanParseException;
@@ -56,7 +55,6 @@ import java.util.Locale;
 
 public abstract class LogicBoolean
 implements Cloneable {
-    public static final boolean not = false;
     public static final LogicBoolean$StaticBoolean trueBoolean = new LogicBoolean$StaticBooleanTrue();
     public static final LogicBoolean$StaticBoolean falseBoolean = new LogicBoolean$StaticBooleanFalse();
     static LogicBoolean$CallContext_self callContext_self = new LogicBoolean$CallContext_self();
@@ -82,16 +80,8 @@ implements Cloneable {
         outerUnitParameterContext = null;
     }
 
-    public static void enableContextEventSource() {
-    }
 
-    public static void setContextEventSource(k k2) {
-        activeEvent = k2;
-    }
 
-    public static void clearContext() {
-        activeEvent = null;
-    }
 
     static void addBooleanType(LogicBoolean logicBoolean, String ... stringArray) {
         for (String string2 : stringArray) {
@@ -268,10 +258,6 @@ implements Cloneable {
 
     public abstract String getMatchFailReasonForPlayer(y var1);
 
-    public String getDebugDetails(j j2) {
-        boolean bl2 = this.read(j2);
-        return this.getMatchFailReasonForPlayer(j2) + "==" + (bl2 ? "true" : "false");
-    }
 
     public static String getAllParametersDebug(LogicBoolean logicBoolean, y y2) {
         String string2 = "";
@@ -307,8 +293,6 @@ implements Cloneable {
         throw new RuntimeException("setChild not supported on: " + this.getClass().getSimpleName());
     }
 
-    public void setParent(LogicBoolean logicBoolean) {
-    }
 
     static {
         parameterMappings = new HashMap();

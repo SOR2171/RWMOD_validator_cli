@@ -12,16 +12,6 @@ public class VariableScope$VariableName {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    public static VariableScope$VariableName getExistingOrNull(String string2) {
-        HashMap hashMap = existingVariableName;
-        synchronized (hashMap) {
-            VariableScope$VariableName variableScope$VariableName = (VariableScope$VariableName)existingVariableName.get(string2);
-            if (variableScope$VariableName != null) {
-                return variableScope$VariableName;
-            }
-            return null;
-        }
-    }
 
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
@@ -40,9 +30,6 @@ public class VariableScope$VariableName {
         }
     }
 
-    public String getId() {
-        return this.id;
-    }
 
     public String toString() {
         return this.id;

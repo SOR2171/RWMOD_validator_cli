@@ -54,9 +54,6 @@ public strictfp class a {
         return this.r;
     }
 
-    public float b() {
-        return this.s;
-    }
 
     public boolean c() {
         return this.u;
@@ -78,9 +75,6 @@ public strictfp class a {
         B = arrayList;
     }
 
-    public static ArrayList f() {
-        return B;
-    }
 
     public void g() {
         if (this.u) {
@@ -120,9 +114,6 @@ public strictfp class a {
         }
     }
 
-    public Integer h() {
-        return this.m;
-    }
 
     public String i() {
         if (this.c == null) {
@@ -138,11 +129,6 @@ public strictfp class a {
         return this.i();
     }
 
-    public String a(double d2, boolean bl2) {
-        String string2 = this.o ? "" + (int)d2 : com.corrodinggames.rts.gameFramework.f.c(d2);
-        string2 = com.corrodinggames.rts.game.units.custom.e_.a.a(string2, this.q);
-        return this.a(bl2) + string2 + this.b(bl2);
-    }
 
     public static String a(String string2, b b2) {
         String string3;
@@ -188,39 +174,9 @@ public strictfp class a {
         return stringBuilder.toString() + string6;
     }
 
-    public static String a(long l2, b b2) {
-        if (b2 == com.corrodinggames.rts.game.units.custom.e_.b.a) {
-            return "" + l2;
-        }
-        if (b2 == com.corrodinggames.rts.game.units.custom.e_.b.b) {
-            return String.format(Locale.US, "%,d", l2).replace(",", " ");
-        }
-        if (b2 == com.corrodinggames.rts.game.units.custom.e_.b.c) {
-            return String.format(Locale.US, "%,d", l2);
-        }
-        throw new RuntimeException("Unhandled grouping style: " + (Object)((Object)b2));
-    }
 
-    public String a(boolean bl2) {
-        if (this.g != null) {
-            return this.g.b();
-        }
-        if (bl2 && this.e) {
-            return "";
-        }
-        return this.i() + ": ";
-    }
 
-    public String b(boolean bl2) {
-        if (this.h != null) {
-            return this.h.b();
-        }
-        return "";
-    }
 
-    public com.corrodinggames.rts.gameFramework.m.e k() {
-        return this.y;
-    }
 
     protected a() {
     }
@@ -258,13 +214,6 @@ public strictfp class a {
         return a3;
     }
 
-    public static a b(String string2) {
-        for (a a2 : A) {
-            if (!a2.b.equals(string2)) continue;
-            return a2;
-        }
-        return null;
-    }
 
     private String a(double d2) {
         String string2 = com.corrodinggames.rts.gameFramework.f.a(d2, 1);
@@ -299,21 +248,7 @@ public strictfp class a {
         return am2.a(this);
     }
 
-    public void a(am am2, double d2) {
-        if (this.t) {
-            am2.bX.V().a(this, d2);
-        } else {
-            am2.df().a(this, d2);
-        }
-    }
 
-    public void b(am am2, double d2) {
-        if (this.t) {
-            am2.bX.V().b(this, d2);
-        } else {
-            am2.df().b(this, d2);
-        }
-    }
 
     static {
         H = com.corrodinggames.rts.game.units.custom.e_.a.a(new f());

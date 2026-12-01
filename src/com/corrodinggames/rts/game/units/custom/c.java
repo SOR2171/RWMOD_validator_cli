@@ -7,7 +7,6 @@ import com.corrodinggames.rts.game.units.custom.a;
 import com.corrodinggames.rts.game.units.custom.b;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.d;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.gameFramework.utility.m;
 import java.util.Collections;
@@ -32,31 +31,6 @@ public final class c {
         return b2;
     }
 
-    public void a(j j2, float f2, float f3, boolean bl2) {
-        if (bl2) {
-            return;
-        }
-        if (f3 <= f2) {
-            return;
-        }
-        a[] aArray = this.e;
-        int n2 = aArray.length;
-        int n3 = -1;
-        while (n3 + 1 < n2 && !(f2 <= aArray[n3 + 1].a)) {
-            ++n3;
-        }
-        int n4 = n3;
-        while (n4 + 1 < n2 && !(f3 <= aArray[n4 + 1].a)) {
-            ++n4;
-        }
-        if (n4 <= n3) {
-            return;
-        }
-        for (int i2 = n3 + 1; i2 <= n4; ++i2) {
-            b b2 = (b)aArray[i2];
-            b2.a(j2);
-        }
-    }
 
     public void b() throws bo {
         b b2;
@@ -119,25 +93,5 @@ public final class c {
         this.g = null;
     }
 
-    public float b(float f2) {
-        a[] aArray = this.e;
-        int n2 = aArray.length;
-        if (n2 == 1 || f2 <= aArray[0].a) {
-            return aArray[0].b;
-        }
-        if (f2 >= this.d) {
-            return aArray[n2 - 1].b;
-        }
-        int n3 = 1;
-        while (f2 > aArray[n3].a) {
-            if (++n3 < n2) continue;
-            return aArray[n2 - 1].b;
-        }
-        a a2 = aArray[n3 - 1];
-        a a3 = aArray[n3];
-        float f3 = (f2 - a2.a) * a3.c;
-        float f4 = a2.b + a3.d * f3;
-        return f4;
-    }
 }
 

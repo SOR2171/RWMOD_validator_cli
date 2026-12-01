@@ -235,39 +235,6 @@ public class al {
         return n2;
     }
 
-    public static String[] a(String string2, char c2) {
-        ArrayList<String> arrayList = new ArrayList<String>();
-        boolean bl2 = false;
-        boolean bl3 = false;
-        boolean bl4 = false;
-        StringBuilder stringBuilder = new StringBuilder();
-        for (char c3 : string2.toCharArray()) {
-            boolean bl5 = bl2;
-            bl2 = false;
-            if (!bl5) {
-                if (c3 == '\\') {
-                    bl2 = true;
-                }
-                if (!bl4 && c3 == '\'') {
-                    boolean bl6 = bl3 = !bl3;
-                }
-                if (!bl3 && c3 == '\"') {
-                    boolean bl7 = bl4 = !bl4;
-                }
-            }
-            if (!(c3 != c2 || bl3 || bl4 || bl3)) {
-                arrayList.add(stringBuilder.toString());
-                stringBuilder.setLength(0);
-                continue;
-            }
-            stringBuilder.append(c3);
-        }
-        if (stringBuilder.length() != 0) {
-            arrayList.add(stringBuilder.toString());
-            stringBuilder.setLength(0);
-        }
-        return arrayList.toArray(new String[0]);
-    }
 
     public static String[] b(String string2, char c2) {
         ArrayList<String> arrayList = new ArrayList<String>();
@@ -473,15 +440,6 @@ public class al {
         return new String[]{string4, string5};
     }
 
-    public static final String d(String string2) {
-        if (string2 == null) {
-            return null;
-        }
-        if (string2.length() < 1) {
-            return string2.toUpperCase();
-        }
-        return string2.substring(0, 1).toUpperCase(Locale.ROOT) + string2.substring(1).toLowerCase(Locale.ROOT);
-    }
 
     public static String[] e(String string2) {
         return al.b(string2, ',');

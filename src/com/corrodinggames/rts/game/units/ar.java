@@ -1,10 +1,7 @@
 package com.corrodinggames.rts.game.units;
 
-import com.corrodinggames.rts.game.units.custom.be;
-import com.corrodinggames.rts.game.units.custom.d_.b;
 import com.corrodinggames.rts.game.units.custom.h;
 import com.corrodinggames.rts.game.units.custom.l;
-import com.corrodinggames.rts.gameFramework.m.e;
 import java.util.ArrayList;
 
 public enum ar implements as {
@@ -145,9 +142,7 @@ public enum ar implements as {
 
     @Override public am a() { return new y(false); }
     @Override public int c() { return 0; }
-    @Override public com.corrodinggames.rts.game.units.a_.z d() { return this.aa; }
     @Override public String e() { return this.name(); }
-    @Override public String f() { return ""; }
     @Override public int g() { return 1; }
 
     @Override
@@ -171,23 +166,5 @@ public enum ar implements as {
 
     @Override public String i() { return this.name(); }
     @Override public boolean j() { return this.building; }
-    @Override public boolean k() { return this.building; }
-    @Override public boolean l() { return false; }
-    @Override public boolean m() { return false; }
-    @Override public boolean n() { return false; }
-    @Override public ao o() { return this.building ? ao.BUILDING : ao.LAND; }
-    @Override public boolean p() { return false; }
-    @Override public be q() { return null; }
-    @Override public int b(int level) { return 0; }
-    @Override public com.corrodinggames.rts.game.units.custom.d_.b u() { return com.corrodinggames.rts.game.units.custom.d_.b.a; }
-    @Override public com.corrodinggames.rts.game.units.custom.d_.b d(int level) { return com.corrodinggames.rts.game.units.custom.d_.b.a; }
     @Override public String v() { return this.name(); }
-    @Override public boolean w() { return false; }
-    @Override public h x() { return null; }
-    @Override public boolean y() { return true; }
-    @Override public e z() { return null; }
-    @Override public int a(am u) { return 0; }
-    @Override public b B() { return null; }
-    @Override public boolean C() { return false; }
-    @Override public float D() { return 1f; }
 }

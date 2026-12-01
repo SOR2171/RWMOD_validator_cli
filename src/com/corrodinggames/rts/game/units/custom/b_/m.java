@@ -3,7 +3,6 @@
  */
 package com.corrodinggames.rts.game.units.custom.b_;
 
-import com.corrodinggames.rts.game.units.a_.g;
 import com.corrodinggames.rts.game.units.a_.s;
 import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.b_.a;
@@ -15,9 +14,7 @@ import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.y;
 import com.corrodinggames.rts.gameFramework.f;
-import com.corrodinggames.rts.gameFramework.f_.an;
 import com.corrodinggames.rts.gameFramework.utility.ab;
-import java.util.ArrayList;
 
 public strictfp final class m
 extends a {
@@ -108,10 +105,6 @@ extends a {
         }
     }
 
-    @Override
-    public void a(j j2, float f2) {
-        this.b(j2, f2);
-    }
 
     @Override
     public void b(j j2, float f2) {
@@ -234,78 +227,9 @@ extends a {
         }
     }
 
-    public void a(j j2, boolean bl2) {
-        com.corrodinggames.rts.gameFramework.utility.m m2 = j2.C;
-        if (m2 == null) {
-            return;
-        }
-        com.corrodinggames.rts.gameFramework.utility.m m3 = j2.x.aA;
-        Object[] objectArray = m2.a();
-        for (int i2 = m2.a - 1; i2 >= 0; --i2) {
-            y y2 = (y)objectArray[i2];
-            if (y2 == null) continue;
-            n n2 = (n)m3.get(i2);
-            y2.bx();
-            objectArray[i2] = null;
-            if (!bl2 || n2.v) continue;
-            y2.ci();
-        }
-    }
 
-    @Override
-    public void b(j j2) {
-        this.a(j2, true);
-    }
 
-    @Override
-    public void c(j j2) {
-        this.a(j2, true);
-    }
 
-    @Override
-    public void a(j j2) {
-        boolean bl2 = false;
-        com.corrodinggames.rts.gameFramework.utility.m m2 = j2.x.aA;
-        Object[] objectArray = m2.a();
-        for (int i2 = m2.a - 1; i2 >= 0; --i2) {
-            n n2 = (n)objectArray[i2];
-            if (n2.w == null) continue;
-            y y2 = m.a(j2, n2);
-            if (y2 != null) {
-                if (n2.y) continue;
-                y2.ci();
-            }
-            com.corrodinggames.rts.gameFramework.utility.m m3 = new com.corrodinggames.rts.gameFramework.utility.m();
-            n2.w.a(m3, j2.bX, j2, true);
-            if (m3.size() > 1) {
-                com.corrodinggames.rts.gameFramework.l.b("onCreateSpawnUnitOf: created an extra " + (m3.size() - 1) + " units");
-                for (int i3 = 1; i3 < m3.size(); ++i3) {
-                    ((am)m3.get(i3)).ci();
-                }
-            }
-            if (m3.size() == 0) {
-                com.corrodinggames.rts.gameFramework.l.b("onCreateSpawnUnitOf: Warning no units created");
-                continue;
-            }
-            am am2 = (am)m3.get(0);
-            if (!(am2 instanceof y)) {
-                com.corrodinggames.rts.gameFramework.l.b("onCreateSpawnUnitOf: Warning " + am2.r().i() + " not an orderable unit type, cannot attach");
-                am2.ci();
-                continue;
-            }
-            y y3 = (y)am2;
-            if (!j2.a(y3, n2)) continue;
-            y3.cQ = -9999;
-            if (j2.cm < 1.0f && n2.x) {
-                y3.r(j2.cm);
-                y3.cn = j2.cm;
-            }
-            bl2 = true;
-        }
-        if (bl2) {
-            this.b(j2, 0.0f);
-        }
-    }
 
     @Override
     public void a(j j2, l l2) {
@@ -333,13 +257,6 @@ extends a {
         }
     }
 
-    public static n a(j j2, short s2) {
-        com.corrodinggames.rts.gameFramework.utility.m m2 = j2.x.aA;
-        if (m2.a <= s2) {
-            return null;
-        }
-        return (n)m2.get(s2);
-    }
 
     public static y a(j j2, n n2) {
         com.corrodinggames.rts.gameFramework.utility.m m2 = j2.C;
@@ -377,22 +294,5 @@ extends a {
         return true;
     }
 
-    public static void a(j j2, com.corrodinggames.rts.gameFramework.utility.m m2, boolean bl2) {
-        com.corrodinggames.rts.gameFramework.utility.m m3 = j2.C;
-        if (m3 != null) {
-            for (Object amObj : m3) {
-                am am2 = (am)amObj;
-                n n2;
-                if (am2 == null || !(am2 instanceof y) || (n2 = am2.dn()) == null || n2.N == null) continue;
-                ArrayList<s > arrayList = am2.N();
-                for (s s2 : arrayList) {
-                    boolean bl3 = bl2 ? an.a(n2.N, j2) : n2.N.read(j2);
-                    if (!bl3) continue;
-                    g g2 = new g(s2, (y)am2, s2.N());
-                    m2.add(g2);
-                }
-            }
-        }
-    }
 }
 

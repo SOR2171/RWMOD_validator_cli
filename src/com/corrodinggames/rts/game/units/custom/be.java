@@ -9,7 +9,6 @@ import com.corrodinggames.rts.game.units.custom.bg;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.g;
 import com.corrodinggames.rts.game.units.custom.l;
-import com.corrodinggames.rts.game.units.y;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.m;
 
@@ -62,57 +61,8 @@ public final class be {
         }
     }
 
-    public String a(y y2, float f2, float f3) {
-        if (!this.c) {
-            return null;
-        }
-        return this.b(y2, f2, f3);
-    }
 
-    public String a(y y2, int n2, int n3) {
-        if (!this.d) {
-            return null;
-        }
-        b b2 = com.corrodinggames.rts.gameFramework.l.B().bL;
-        b2.b(n2, n3);
-        return this.b(y2, b2.T, b2.U);
-    }
 
-    public String b(y y2, float f2, float f3) {
-        for (g g2 : this.a) {
-            boolean bl2 = false;
-            boolean bl3 = false;
-            bg bg2 = null;
-            for (bg bg3 : this.b) {
-                if (bg3.b != g2 || !bg3.n) continue;
-                boolean bl4 = be.a(y2, bg3, f2, f3);
-                if (!bl4) {
-                    if (bg2 == null) {
-                        bg2 = bg3;
-                    }
-                    bl3 = true;
-                    continue;
-                }
-                bl2 = true;
-            }
-            boolean bl5 = g2 == null ? !bl3 : bl2;
-            if (bl5 || bg2 == null) continue;
-            if (bg2.o != null) {
-                return bg2.o.b();
-            }
-            return "{0}";
-        }
-        return null;
-    }
 
-    private static boolean a(y y2, bg bg2, float f2, float f3) {
-        be.e.a = f2 + bg2.g;
-        be.e.b = f3 + bg2.h;
-        be.e.c = bg2;
-        be.e.d = 0;
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        l2.cc.a(be.e.a, be.e.b, bg2.e, y2, 0.0f, e);
-        return be.e.d >= bg2.k && be.e.d <= bg2.l;
-    }
 }
 

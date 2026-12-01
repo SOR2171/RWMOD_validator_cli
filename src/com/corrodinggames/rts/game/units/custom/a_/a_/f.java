@@ -3,17 +3,12 @@
  */
 package com.corrodinggames.rts.game.units.custom.a_.a_;
 
-import android.graphics.PointF;
-import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.a;
 import com.corrodinggames.rts.game.units.custom.a_.d;
 import com.corrodinggames.rts.game.units.custom.ag;
 import com.corrodinggames.rts.game.units.custom.aj;
 import com.corrodinggames.rts.game.units.custom.bo;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
-import com.corrodinggames.rts.gameFramework.j_.ad;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import java.util.regex.Pattern;
 
@@ -46,36 +41,6 @@ extends a {
         }
     }
 
-    public String a(j j2, String string2) {
-        if (string2 == null) {
-            string2 = null;
-        }
-        return string2;
-    }
 
-    @Override
-    public boolean a(j j2, s s2, PointF pointF, am am2, int n2) {
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        if (this.a != null && j2.bX == l2.bs) {
-            ad.a(null, this.a(j2, this.a.b(j2)));
-        }
-        if (this.b != null) {
-            ad.a(null, this.a(j2, this.b.b(j2)));
-        }
-        if (this.c != null && l2.bs != null && j2.bX.c(l2.bs)) {
-            ad.a(null, this.a(j2, this.c.b(j2)));
-        }
-        if (this.d != null && j2.bX == l2.bs) {
-            l2.bS.i.a(this.a(j2, this.d.b(j2)));
-        }
-        if (this.e != null) {
-            l2.bS.i.a(this.a(j2, this.e.b(j2)));
-        }
-        if (this.f != null && l2.bv && l2.bl) {
-            String string2 = j2.dt().i() + "(" + j2.eh + ") Debug: " + this.a(j2, this.f.b(j2));
-            ad.a(null, string2);
-        }
-        return true;
-    }
 }
 

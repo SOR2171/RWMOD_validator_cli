@@ -9,7 +9,6 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableDefinition;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableName;
 import com.corrodinggames.rts.gameFramework.f;
-import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.m;
 import java.util.Locale;
 
@@ -56,33 +55,12 @@ public class VariableScope$VariableMapping {
         return false;
     }
 
-    public String getListOfPossibleNames() {
-        String string2 = null;
-        for (VariableScope$VariableDefinition variableScope$VariableDefinition : this.mapping) {
-            if (string2 == null) {
-                string2 = "" + variableScope$VariableDefinition.name;
-                continue;
-            }
-            string2 = string2 + ", " + variableScope$VariableDefinition.name;
-        }
-        return string2;
-    }
 
-    public void addDefineKey(ab ab2, l l2, String string2, String string3, String string4) {
-        String string5 = ab2.b(string3, string4, (String)null);
-        if (string5 != null && !string5.equals("")) {
-            throw new RuntimeException("[" + string3 + "]" + string2 + ": Unexpected format");
-        }
-        this.defineVariablesRaw(string2, string3, string4);
-    }
 
     public void addDefineValue(l l2, String string2, String string3, String string4) {
         this.defineVariablesRaw(string3, string2, string4);
     }
 
-    public void defineVariables(l l2, String string2) {
-        this.defineVariablesRaw("define", "", string2);
-    }
 
     public void addSingleDefine(l l2, String string2, String string3, String string4, String string5) {
         String string6 = string3.trim().toLowerCase(Locale.ROOT);

@@ -3,7 +3,6 @@
  */
 package com.corrodinggames.rts.game.units.custom.d_;
 
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.d_.a;
 import com.corrodinggames.rts.game.units.custom.d_.b;
@@ -12,7 +11,6 @@ import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean$StaticValueBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBooleanLoader;
-import com.corrodinggames.rts.game.units.y;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.al;
 import com.corrodinggames.rts.gameFramework.utility.m;
@@ -96,108 +94,14 @@ extends a {
         return c2;
     }
 
-    @Override
-    public boolean b(am am2) {
-        return this.b(am2, 1.0);
-    }
 
-    @Override
-    public boolean b(am am2, double d2) {
-        if (!(am2 instanceof y)) {
-            return false;
-        }
-        y y2 = (y)am2;
-        int n2 = this.a.a;
-        Object[] objectArray = this.a.a();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            double d3;
-            d d4 = (d)objectArray[i2];
-            double d5 = d4.c != null ? (double)d4.c.readNumber(y2) * d2 : d4.b * d2;
-            if (!(d5 > 0.0) || !((d3 = d4.a.a(y2)) < d5)) continue;
-            return false;
-        }
-        return this.g(y2);
-    }
 
-    public void d(am am2) {
-        if (!(am2 instanceof y)) {
-            com.corrodinggames.rts.gameFramework.l.n("DynamicResourcePrice doesn't work on: " + am2.c());
-            return;
-        }
-        y y2 = (y)am2;
-        int n2 = this.a.a;
-        Object[] objectArray = this.a.a();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            d d2 = (d)objectArray[i2];
-            double d3 = d2.c != null ? (double)d2.c.readNumber(y2) : d2.b;
-            d2.a.a(y2, d3);
-        }
-        this.f(y2);
-        com.corrodinggames.rts.game.units.custom.d_.b.d(y2);
-    }
 
-    @Override
-    public void a(am am2) {
-        this.a(am2, 1.0);
-    }
 
-    @Override
-    public void a(am am2, double d2) {
-        if (!(am2 instanceof y)) {
-            com.corrodinggames.rts.gameFramework.l.n("DynamicResourcePrice doesn't work on: " + am2.c());
-            return;
-        }
-        y y2 = (y)am2;
-        int n2 = this.a.a;
-        Object[] objectArray = this.a.a();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            d d3 = (d)objectArray[i2];
-            double d4 = d3.c != null ? (double)d3.c.readNumber(y2) : d3.b;
-            d3.a.b(y2, -d4 * d2);
-        }
-        this.f(y2);
-        com.corrodinggames.rts.game.units.custom.d_.b.d(y2);
-    }
 
-    public void e(am am2) {
-        if (!(am2 instanceof y)) {
-            com.corrodinggames.rts.gameFramework.l.n("DynamicResourcePrice doesn't work on: " + am2.c());
-            return;
-        }
-        y y2 = (y)am2;
-        int n2 = this.a.a;
-        Object[] objectArray = this.a.a();
-        for (int i2 = 0; i2 < n2; ++i2) {
-            d d2 = (d)objectArray[i2];
-            double d3 = d2.c != null ? (double)d2.c.readNumber(y2) : d2.b;
-            d2.a.b(y2, d3);
-        }
-        this.f(y2);
-        com.corrodinggames.rts.game.units.custom.d_.b.d(y2);
-    }
 
-    public void f(am am2) {
-        if (this.d != 0) {
-            am2.cF &= ~this.d;
-        }
-        if (this.c != 0) {
-            am2.cF |= this.c;
-        }
-    }
 
-    public boolean g(am am2) {
-        if (this.e != 0 && !com.corrodinggames.rts.game.units.custom.d_.c.a(am2.cF, this.e)) {
-            return false;
-        }
-        return this.f == 0 || !com.corrodinggames.rts.game.units.custom.d_.c.b(am2.cF, this.f);
-    }
 
-    public static boolean a(int n2, int n3) {
-        return (n3 & n2) == n3;
-    }
 
-    public static boolean b(int n2, int n3) {
-        return (n3 & n2) != 0;
-    }
 }
 

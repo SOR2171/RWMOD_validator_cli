@@ -26,13 +26,7 @@ extends LogicBoolean {
         return (n3 & n2) == n3;
     }
 
-    public static byte setFlag(int n2, int n3) {
-        return (byte)(n3 | n2);
-    }
 
-    public static byte unsetFlag(int n2, int n3) {
-        return (byte)(n3 & ~n2);
-    }
 
     @Override
     public String getMatchFailReasonForPlayer(y y2) {

@@ -3,7 +3,6 @@
  */
 package com.corrodinggames.rts.gameFramework.utility;
 
-import com.corrodinggames.rts.gameFramework.l;
 import com.corrodinggames.rts.gameFramework.utility.af;
 import com.corrodinggames.rts.gameFramework.utility.ag;
 
@@ -12,9 +11,6 @@ public class ae {
     static ag b = new ag();
     static af c;
 
-    public static boolean a() {
-        return false;
-    }
 
     public static af a(String string2) {
         if (ag.i(string2)) {
@@ -27,11 +23,6 @@ public class ae {
         return null;
     }
 
-    public static void c(String string2) {
-        if (b != null && ag.i(string2)) {
-            b.k(string2);
-        }
-    }
 
     public static void b() {
         if (b != null) {

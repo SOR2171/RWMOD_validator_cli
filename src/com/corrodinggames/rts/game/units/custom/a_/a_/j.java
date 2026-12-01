@@ -3,10 +3,7 @@
  */
 package com.corrodinggames.rts.game.units.custom.a_.a_;
 
-import android.graphics.PointF;
 import com.corrodinggames.rts.game.n;
-import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.a;
 import com.corrodinggames.rts.game.units.custom.a_.d;
 import com.corrodinggames.rts.game.units.custom.as;
@@ -17,7 +14,6 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean$ReturnType;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$CachedWriter;
 import com.corrodinggames.rts.game.units.custom.u;
-import com.corrodinggames.rts.game.units.g.e;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.ai;
 
@@ -126,87 +122,5 @@ extends a {
         }
     }
 
-    @Override
-    public boolean a(com.corrodinggames.rts.game.units.custom.j j2, s s2, PointF pointF, am am2, int n2) {
-        int n3;
-        Comparable comparable2;
-        Object object;
-        if (this.p) {
-            j2.y = j2.x.cL;
-            j2.cv = j2.y.c;
-            if (j2.cu > j2.cv) {
-                j2.o(j2.cv);
-            }
-            j2.cA = j2.y.g;
-            if (j2.cx > j2.cA) {
-                j2.cx = j2.cA;
-            }
-        }
-        if (this.q != null) {
-            this.q.writeToUnit(j2);
-            com.corrodinggames.rts.game.units.custom.d_.b.d(j2);
-        }
-        if (this.a) {
-            j2.ci();
-            if (j2.bI()) {
-                object = com.corrodinggames.rts.gameFramework.l.B();
-                ((com.corrodinggames.rts.gameFramework.l)object).bU.a(j2);
-            }
-        }
-        if (this.b) {
-            j2.e(com.corrodinggames.rts.game.n.i);
-        }
-        if (this.c) {
-            j2.e(com.corrodinggames.rts.game.n.h);
-        }
-        if (this.d != null) {
-            com.corrodinggames.rts.game.n nTeam = com.corrodinggames.rts.game.n.k((int)this.d.readNumber(j2));
-            if (nTeam != null) {
-                j2.e(nTeam);
-            }
-        }
-        if (this.e != null) {
-            float f2 = this.e.readNumber(j2);
-            j2.h(f2);
-        }
-        if (this.f != null) {
-            float f3;
-            j2.eq = f3 = this.f.readNumber(j2);
-        }
-        if (this.g != null && (object = this.g.readUnit(j2)) != null) {
-            j2.f(((am)object).eo, ((am)object).ep);
-        }
-        if (this.h) {
-            com.corrodinggames.rts.game.units.g.e.c(j2, s.i);
-        }
-        if (this.l) {
-            j2.i(false);
-        }
-        if (this.m) {
-            j2.i(true);
-        }
-        if (this.i > 0.0f) {
-            com.corrodinggames.rts.game.units.g.e.a(j2, s.i, (int)this.i);
-        }
-        if (this.j > 0.0f) {
-            if (this.k == null) {
-                com.corrodinggames.rts.game.units.g.e.a(j2, s2.N(), (int)this.j);
-            } else {
-                for (s act : this.k.a()) {
-                    com.corrodinggames.rts.game.units.g.e.a(j2, act.N(), (int)this.j);
-                }
-            }
-        }
-        if (this.n >= 0.0f) {
-            j2.r(this.n);
-            j2.cn = this.n;
-        }
-        if (this.o != null) {
-            j2.b(j2.eo + this.o.a, j2.ep + this.o.b);
-            j2.eq += this.o.c;
-            j2.cK = true;
-        }
-        return true;
-    }
 }
 

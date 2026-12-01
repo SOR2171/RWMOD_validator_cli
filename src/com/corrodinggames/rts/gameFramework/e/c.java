@@ -16,9 +16,6 @@ import com.corrodinggames.rts.gameFramework.utility.j;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Locale;
@@ -46,24 +43,6 @@ public class c {
         this.e = string2;
     }
 
-    public String a(String string2, String string3) {
-        File file = new File(string2);
-        File[] fileArray = file.listFiles();
-        if (fileArray == null) {
-            l.e(this.a + "findFileExtension('" + string2 + "','" + string3 + "'): path is not a folder");
-            return null;
-        }
-        for (File file2 : fileArray) {
-            String string4 = file2.getName();
-            if (string4.contains(".")) {
-                string4 = string4.substring(0, string4.lastIndexOf(46));
-            }
-            if (!string4.equals(string3)) continue;
-            return string2 + "/" + file2.getName();
-        }
-        l.e(this.a + "Could not find file with path: " + string2 + " file:" + string3);
-        return null;
-    }
 
     public boolean b(String string2) {
         if (l.aU) {
@@ -431,31 +410,7 @@ public class c {
         return j2;
     }
 
-    public OutputStream c(String string2, boolean bl2) throws FileNotFoundException {
-        af af2 = ae.a(string2 = this.f(string2));
-        if (af2 != null && !isArchiveFilePath(string2)) {
-            return af2.c(string2, bl2);
-        }
-        FileOutputStream fileOutputStream = new FileOutputStream(string2, bl2);
-        return fileOutputStream;
-    }
 
-    public boolean k(String string2) {
-        String string3 = this.f(string2);
-        af af2 = ae.a(string3);
-        if (af2 != null && !isArchiveFilePath(string3)) {
-            boolean bl2 = af2.e(string3);
-            if (!bl2) {
-                l.e("Failed to create directory: " + string3 + " using reader:" + af2);
-            }
-            return bl2;
-        }
-        boolean bl3 = new File(string3).mkdirs();
-        if (!bl3) {
-            l.e("Failed to create directory: " + string3);
-        }
-        return bl3;
-    }
 
     public String b() {
         if (baseModsDir != null) {
@@ -488,42 +443,10 @@ public class c {
         return file.lastModified();
     }
 
-    public void a(File file) {
-        if (l.at()) {
-            // empty if block
-        }
-    }
 
-    public File a(String string2, String string3, boolean bl2) {
-        String string4 = this.b();
-        String string5 = string4 + string3 + string2;
-        File file = new File(string5);
-        if (bl2) {
-            File file2 = file.getParentFile();
-            if (!com.corrodinggames.rts.gameFramework.e.a.i(file2.getAbsolutePath())) {
-                l.e("Making missing parent dir: " + file2.getAbsolutePath());
-                if (!com.corrodinggames.rts.gameFramework.e.a.l(file2.getAbsolutePath())) {
-                    l.b("getRWFile: Could not create parent directory");
-                }
-            }
-            if (l.at()) {
-                // empty if block
-            }
-        }
-        return file;
-    }
 
-    public String d() {
-        return "external";
-    }
 
-    public String m(String string2) {
-        return this.d();
-    }
 
-    public boolean e() {
-        return true;
-    }
 
     public String n(String string2) {
         if (string2 == null) {
@@ -554,39 +477,7 @@ public class c {
         return string2;
     }
 
-    public boolean b(File file) {
-        l.e("deleteFile: " + file.getAbsolutePath());
-        af af2 = ae.b(file.getAbsolutePath());
-        if (af2 != null) {
-            l.e("Mapped delete");
-            return af2.c(file.getAbsolutePath());
-        }
-        l.e("Native delete");
-        return file.delete();
-    }
 
-    public boolean a(File file, File file2) {
-        l.e("renameFile: " + file.getAbsolutePath() + " to:" + file2.getAbsolutePath());
-        af af2 = ae.b(file.getAbsolutePath());
-        if (af2 != null) {
-            boolean bl2;
-            try {
-                bl2 = af2.a(file.getAbsolutePath(), file2.getAbsolutePath());
-            }
-            catch (Exception exception) {
-                exception.printStackTrace();
-                return false;
-            }
-            ae.c(file2.getAbsolutePath());
-            return bl2;
-        }
-        boolean bl3 = file.renameTo(file2);
-        ae.c(file2.getAbsolutePath());
-        return bl3;
-    }
 
-    public boolean p(String string2) {
-        return false;
-    }
 }
 

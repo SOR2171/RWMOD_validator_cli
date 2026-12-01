@@ -2,7 +2,6 @@ package com.corrodinggames.rts.gameFramework.utility;
 
 import com.corrodinggames.rts.gameFramework.l;
 import java.io.File;
-import java.io.FileDescriptor;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -15,16 +14,7 @@ public class j extends InputStream {
     boolean d;
     String e;
 
-    public boolean a() {
-        return this.a instanceof FileInputStream;
-    }
 
-    public FileDescriptor b() throws IOException {
-        if (this.a instanceof FileInputStream) {
-            return ((FileInputStream)this.a).getFD();
-        }
-        throw new RuntimeException("AssetInputStream: unexpected stream for: " + this.b);
-    }
 
     private j() {
     }

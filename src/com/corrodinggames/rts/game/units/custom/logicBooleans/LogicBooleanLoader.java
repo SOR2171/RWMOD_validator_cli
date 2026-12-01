@@ -33,7 +33,6 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class LogicBooleanLoader {
-    public static final boolean TRACE = false;
     static Pattern patternSingleQuote = Pattern.compile("'(.*)'");
     static Pattern patternDoubleQuote = Pattern.compile("\"(.*)\"");
     static Pattern patternInteger = Pattern.compile("(-?\\d*)");

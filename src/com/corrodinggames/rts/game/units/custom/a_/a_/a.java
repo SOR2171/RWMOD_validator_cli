@@ -3,13 +3,9 @@
  */
 package com.corrodinggames.rts.game.units.custom.a_.a_;
 
-import android.graphics.PointF;
-import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.d;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.d_.c;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 
@@ -43,22 +39,5 @@ extends com.corrodinggames.rts.game.units.custom.a_.a {
         }
     }
 
-    @Override
-    public boolean a(j j2, s s2, PointF pointF, am am2, int n2) {
-        if (this.a != null) {
-            double d2 = this.b != -1.7976931348623157E308 ? this.b : this.a.a(j2);
-            if (this.c != null) {
-                d2 += this.c.a(j2);
-            }
-            this.a.a(j2, d2 *= (double)this.d);
-        }
-        if (this.f != null) {
-            this.f.d(j2);
-        }
-        if (this.e != null) {
-            this.e.e(j2);
-        }
-        return true;
-    }
 }
 

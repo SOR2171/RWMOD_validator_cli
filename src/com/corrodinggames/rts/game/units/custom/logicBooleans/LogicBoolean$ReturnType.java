@@ -62,18 +62,6 @@ public enum LogicBoolean$ReturnType {
         return null;
     }
 
-    public static LogicBoolean$ReturnType getArrayTypeFromBase(LogicBoolean$ReturnType logicBoolean$ReturnType) {
-        if (logicBoolean$ReturnType == bool) {
-            return boolArray;
-        }
-        if (logicBoolean$ReturnType == number) {
-            return numberArray;
-        }
-        if (logicBoolean$ReturnType == unit) {
-            return unitArray;
-        }
-        return null;
-    }
 
     public static String toUserString(LogicBoolean$ReturnType logicBoolean$ReturnType) {
         if (logicBoolean$ReturnType == null) {

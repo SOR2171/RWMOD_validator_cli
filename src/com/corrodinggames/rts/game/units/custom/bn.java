@@ -108,12 +108,6 @@ public class bn {
     public int aI;
     public h aJ;
 
-    public int a(j j2) {
-        if (this.S >= 0 && this.T.read(j2)) {
-            return this.S;
-        }
-        return this.R;
-    }
 
     public void a(bn bn2) {
         this.f = bn2.f;

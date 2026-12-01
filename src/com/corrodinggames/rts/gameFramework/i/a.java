@@ -7,20 +7,15 @@ import com.corrodinggames.rts.game.n;
 import com.corrodinggames.rts.game.units.custom.ag;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.gameFramework.f;
-import com.corrodinggames.rts.gameFramework.f_.g;
 import com.corrodinggames.rts.gameFramework.i.b;
 import com.corrodinggames.rts.gameFramework.i.c;
 import com.corrodinggames.rts.gameFramework.l;
-import com.corrodinggames.rts.gameFramework.utility.ae;
 import com.corrodinggames.rts.gameFramework.utility.al;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Iterator;
 import java.util.Locale;
 
 public class a {
-    public static String a;
-    public static String b;
     public b c = new b();
     Object d = new Object();
     ArrayList<b> e = new ArrayList<b>();
@@ -31,14 +26,6 @@ public class a {
         return this.e;
     }
 
-    public a() {
-        try {
-            com.corrodinggames.rts.gameFramework.i.a.a(l.B().u());
-        }
-        catch (bo bo2) {
-            throw new RuntimeException(bo2);
-        }
-    }
 
     private static int a(String string2, int n2) throws bo {
         String[] stringArray = com.corrodinggames.rts.gameFramework.f.c(string2, '.');
@@ -159,44 +146,10 @@ public class a {
         }
     }
 
-    public void a() {
-        this.k();
-        this.f();
-    }
 
-    public int a(boolean bl2) {
-        int n2 = 0;
-        for (b b2 : this.e) {
-            if (b2.f || b2.D || bl2 && b2.R != null) continue;
-            ++n2;
-        }
-        return n2;
-    }
 
-    public int b() {
-        int n2 = 0;
-        for (b b2 : this.e) {
-            if (b2.f || b2.R == null) continue;
-            ++n2;
-        }
-        return n2;
-    }
 
-    public int c() {
-        int n2 = 0;
-        for (b b2 : this.e) {
-            if (b2.z) continue;
-            ++n2;
-        }
-        return n2;
-    }
 
-    public void d() {
-        for (b b2 : this.e) {
-            b2.g = b2.f;
-            b2.h = false;
-        }
-    }
 
     public void e() {
         l l2 = l.B();
@@ -217,38 +170,6 @@ public class a {
         l2.bQ.modSettings = string2;
     }
 
-    public void f() {
-        String[] stringArray;
-        l.e("Loading mod selection");
-        l l2 = l.B();
-        String string2 = l2.bQ.modSettings;
-        for (String string3 : stringArray = string2.split(",")) {
-            boolean bl2;
-            String[] stringArray2 = string3.split("\\|");
-            if (stringArray2.length != 3) {
-                l.e("loadSelection: wrong count (" + stringArray2.length + "):" + string3);
-                continue;
-            }
-            String string4 = stringArray2[0];
-            String string5 = stringArray2[1];
-            String string6 = stringArray2[2];
-            if (string6.equals("enabled")) {
-                bl2 = false;
-            } else if (string6.equals("disabled")) {
-                bl2 = true;
-            } else {
-                l.e("loadSelection: Unknown option:" + string3);
-                continue;
-            }
-            b b2 = this.c(string5);
-            if (b2 == null) {
-                l.e("loadSelection: Did not find mod in settings:" + string4);
-                continue;
-            }
-            b2.f = bl2;
-            b2.i = true;
-        }
-    }
 
     public b c(String string2) {
         for (b b2 : this.e) {
@@ -270,28 +191,8 @@ public class a {
         return n2;
     }
 
-    public b a(int n2) {
-        for (b b2 : this.e) {
-            if (b2.L != n2) continue;
-            return b2;
-        }
-        return null;
-    }
 
-    public void g() {
-        for (b b2 : this.e) {
-            b2.f = true;
-        }
-    }
 
-    public int h() {
-        int n2 = 0;
-        for (b b2 : this.e) {
-            if (b2.f && !b2.D) continue;
-            ++n2;
-        }
-        return n2;
-    }
 
     public b e(String string2) {
         for (b b2 : this.e) {
@@ -301,13 +202,6 @@ public class a {
         return null;
     }
 
-    public b f(String string2) {
-        for (b b2 : this.e) {
-            if (!b2.a().equals(string2)) continue;
-            return b2;
-        }
-        return null;
-    }
 
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
@@ -383,23 +277,7 @@ public class a {
         }
     }
 
-    public ArrayList i() {
-        ArrayList arrayList = new ArrayList();
-        for (b b2 : this.e) {
-            if (!b2.m()) continue;
-            arrayList.addAll(b2.q());
-        }
-        return arrayList;
-    }
 
-    public ArrayList j() {
-        ArrayList<b> arrayList = new ArrayList<b>();
-        for (b b2 : this.e) {
-            if (!b2.m()) continue;
-            arrayList.add(b2);
-        }
-        return arrayList;
-    }
 
     public ArrayList<b> k() {
         if (this.standaloneModTargets != null) {
@@ -418,12 +296,7 @@ public class a {
             if (!bCur.m) continue;
             bCur.l = true;
         }
-        com.corrodinggames.rts.gameFramework.o.a a2 = com.corrodinggames.rts.gameFramework.o.a.a();
-        if (a2 != null) {
-            a2.l();
-        } else {
-            l.e("getAllModList: SteamEngine==null");
-        }
+        l.e("getAllModList: SteamEngine==null");
         String object2 = ag.m();
         if (!com.corrodinggames.rts.gameFramework.e.a.f(object2)) {
             l.e("Modded Custom '" + object2 + "' directory not found");
@@ -478,119 +351,10 @@ public class a {
         return this.e;
     }
 
-    public void l() {
-        l l2 = l.B();
-        try {
-            l2.br = true;
-            l2.e();
-            this.a(false, false);
-        }
-        finally {
-            l2.br = false;
-        }
-        l2.x();
-    }
 
-    public void a(boolean bl2, boolean bl3) {
-        l l2 = l.B();
-        ae.b();
-        if (!bl3) {
-            for (b b2 : this.e) {
-                if (b2.R != null) {
-                    l.e("re-enabling mod: " + b2.a());
-                }
-                b2.R = null;
-                b2.V.clear();
-                b2.S = null;
-                b2.U.clear();
-                b2.C = false;
-                b2.D = false;
-                b2.E = 0;
-                b2.F = 0;
-                b2.G = 0L;
-                b2.H = 0L;
-                b2.I = 0;
-                b2.J = 0;
-                b2.w = 0;
-            }
-        }
-        this.k();
-        ArrayList arrayList = new ArrayList(com.corrodinggames.rts.game.units.custom.l.d);
-        if (!bl3) {
-            ag.h();
-        } else {
-            ag.b();
-        }
-        if (bl2) {
-            int n2 = 0;
-            Iterator iterator = arrayList.iterator();
-            while (iterator.hasNext()) {
-                com.corrodinggames.rts.game.units.custom.l l3 = (com.corrodinggames.rts.game.units.custom.l)iterator.next();
-                if (l3.J == null || l3.J.f || l3.J.R == null || com.corrodinggames.rts.game.units.custom.l.a(l3) != null) continue;
-                l.e("Was missing: " + l3.M);
-                com.corrodinggames.rts.game.units.custom.l.d.add(l3);
-                ++n2;
-            }
-            if (n2 > 0) {
-                ag.e();
-            }
-        }
-        com.corrodinggames.rts.game.units.custom.l.A();
-        n.P();
-        g.K();
-    }
 
-    public void m() {
-        l l2 = l.B();
-        if (l2.dH != null) {
-            l2.dH.d();
-        } else {
-            l.e("No active callbacks");
-        }
-    }
 
-    public String[] a(String[] stringArray, String string2) {
-        String[] object;
-        l.e("addExtraMapsForPath: " + string2);
-        ArrayList<String> arrayList = new ArrayList<String>();
-        if (stringArray != null) {
-            object = stringArray;
-            int n2 = object.length;
-            for (int i2 = 0; i2 < n2; ++i2) {
-                String object2 = object[i2];
-                arrayList.add(object2);
-            }
-        }
-        if (l.at() && "/SD/rusted_warfare_maps".equals(string2) && (object = com.corrodinggames.rts.gameFramework.e.a.a("/SD/rustedWarfare/maps", true)) != null) {
-            for (String object3 : object) {
-                arrayList.add("NEW_PATH|maps2/" + object3);
-            }
-        }
-        for (c c2 : this.g(string2)) {
-            arrayList.add("MOD|" + c2.c.e + "/" + c2.b);
-        }
-        if (stringArray == null && arrayList.size() == 0) {
-            return null;
-        }
-        return arrayList.toArray(new String[0]);
-    }
 
-    public ArrayList<c> g(String string2) {
-        ArrayList<c> arrayList = new ArrayList<c>();
-        for (c c2 : this.f) {
-            boolean bl2 = false;
-            if (string2.startsWith("mod/") && string2.startsWith("mod/" + c2.c.e)) {
-                bl2 = true;
-            }
-            if (!c2.c.f && string2.startsWith("/SD/rusted_warfare_maps")) {
-                bl2 = true;
-            }
-            if (!bl2) continue;
-            l.e("Adding extra map:" + c2.a);
-            arrayList.add(c2);
-        }
-        return arrayList;
-    }
 
     public void n() {
         this.f.clear();
@@ -623,22 +387,5 @@ public class a {
         this.f.add(c2);
     }
 
-    public b h(String string2) {
-        String[] stringArray;
-        if (string2.contains("MOD|") && (stringArray = string2.split("/")).length >= 2) {
-            for (int i2 = stringArray.length - 2; i2 >= 0; --i2) {
-                String string3 = stringArray[i2];
-                if (!string3.startsWith("MOD|")) continue;
-                String string4 = string3.substring("MOD|".length());
-                b b2 = this.c(string4);
-                if (b2 == null) {
-                    l.e("getLinkedModForFile: Failed to find mod with hash:" + string4);
-                    return null;
-                }
-                return b2;
-            }
-        }
-        return null;
-    }
 }
 

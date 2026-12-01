@@ -4,13 +4,10 @@
 package com.corrodinggames.rts.game.units.custom.logicBooleans;
 
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
-import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean$ReturnType;
 import com.corrodinggames.rts.game.units.y;
 
 public abstract class VariableScope$VariableData
 extends LogicBoolean {
-    @Override
-    public abstract LogicBoolean$ReturnType getReturnType();
 
     @Override
     public boolean read(y y2) {

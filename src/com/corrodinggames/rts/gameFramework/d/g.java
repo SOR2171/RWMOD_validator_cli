@@ -1,6 +1,5 @@
 package com.corrodinggames.rts.gameFramework.d;
 
-import android.graphics.Paint;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import com.corrodinggames.rts.gameFramework.m.e;
@@ -20,6 +19,4 @@ public final class g {
     static final Rect l = new Rect();
     static final RectF m = new RectF();
 
-    public void a() {}
-    public void a(int var1, float var2, float var3, Paint var4) {}
 }

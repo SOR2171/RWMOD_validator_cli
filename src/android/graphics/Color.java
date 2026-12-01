@@ -6,14 +6,7 @@ import java.util.Locale;
 public class Color {
     private static final HashMap<String, Integer> a = new HashMap<String, Integer>();
 
-    public static int a(int n2) { return n2 >>> 24; }
-    public static int b(int n2) { return n2 >> 16 & 0xFF; }
-    public static int c(int n2) { return n2 >> 8 & 0xFF; }
-    public static int d(int n2) { return n2 & 0xFF; }
 
-    public static int a(int n2, int n3, int n4) {
-        return 0xFF000000 | n2 << 16 | n3 << 8 | n4;
-    }
 
     public static int a(int n2, int n3, int n4, int n5) {
         return n2 << 24 | n3 << 16 | n4 << 8 | n5;

@@ -7,7 +7,6 @@ import com.corrodinggames.rts.gameFramework.utility.am;
 
 public class BooleanParseException
 extends am {
-    private static final long serialVersionUID = 1L;
 
     public BooleanParseException(String string2, Throwable throwable) {
         super(string2, throwable);

@@ -3,11 +3,7 @@
  */
 package com.corrodinggames.rts.game.units.custom;
 
-import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.h;
-import com.corrodinggames.rts.gameFramework.j_.as;
-import com.corrodinggames.rts.gameFramework.j_.k;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Locale;
 
@@ -49,12 +45,6 @@ public final class g {
         return h3;
     }
 
-    public static g b(String string2) throws bo {
-        if ((string2 = string2.trim()).contains(",")) {
-            throw new bo("Expected single tag, got:" + string2);
-        }
-        return g.c(string2);
-    }
 
     public static g c(String string2) {
         string2 = string2.trim();
@@ -68,33 +58,7 @@ public final class g {
         return g3;
     }
 
-    public static void a(h h2, as as2) throws IOException {
-        if (h2 == null) {
-            as2.b((String)null);
-        } else if (h2.a.length == 0) {
-            as2.b("");
-        } else {
-            StringBuilder stringBuilder = new StringBuilder();
-            boolean bl2 = true;
-            for (g g2 : h2.a) {
-                if (!bl2) {
-                    stringBuilder.append(",");
-                }
-                bl2 = false;
-                stringBuilder.append(g2.a);
-            }
-            as2.b(stringBuilder.toString());
-        }
-    }
 
-    public static h a(k k2) throws IOException {
-        String string2 = k2.j();
-        if (string2 == null) {
-            return null;
-        }
-        h h2 = g.a(string2, d);
-        return h2;
-    }
 
     public static boolean a(h h2, h h3) {
         if (h3 == null) {
@@ -126,25 +90,5 @@ public final class g {
         return false;
     }
 
-    public static boolean b(h h2, h h3) {
-        if (h3 == null) {
-            return h2 == null || h2.b() == 0;
-        }
-        g[] gArray = h2.a;
-        int n2 = gArray.length;
-        g[] gArray2 = h3.a;
-        int n3 = gArray2.length;
-        for (int i2 = 0; i2 < n2; ++i2) {
-            boolean bl2 = false;
-            for (int i3 = 0; i3 < n3; ++i3) {
-                if (gArray[i2] != gArray2[i3]) continue;
-                bl2 = true;
-                break;
-            }
-            if (bl2) continue;
-            return false;
-        }
-        return true;
-    }
 }
 

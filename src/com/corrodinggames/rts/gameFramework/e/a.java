@@ -6,46 +6,19 @@
  */
 package com.corrodinggames.rts.gameFramework.e;
 
-import android.content.Context;
-import com.corrodinggames.rts.gameFramework.e.b;
 import com.corrodinggames.rts.gameFramework.e.c;
 import com.corrodinggames.rts.gameFramework.l;
 import com.corrodinggames.rts.gameFramework.utility.j;
 import java.io.File;
-import java.io.FileNotFoundException;
-import java.io.IOException;
-import java.io.OutputStream;
 
 public class a {
     public static final c a;
     public static c b;
-    public static Boolean c;
-    public static String d;
-    public static String e;
 
-    protected static String a() {
-        return null;
-    }
 
-    public static void b() {
-        e = null;
-        b = new c();
-    }
 
-    public static boolean a(String string2) {
-        return b.p(string2);
-    }
 
-    public static b a(boolean bl2) {
-        b b2 = new b();
-        b2.b = false;
-        b2.c = true;
-        return b2;
-    }
 
-    public static c a(int n2) {
-        return new c();
-    }
 
     public static String c() {
         return b.a();
@@ -55,13 +28,7 @@ public class a {
         b.a(string2);
     }
 
-    public static String a(String string2, String string3) {
-        return b.a(string2, string3);
-    }
 
-    public static boolean c(String string2) {
-        return b.b(string2);
-    }
 
     public static String d(String string2) {
         return b.e(string2);
@@ -83,41 +50,20 @@ public class a {
         return b.b(string2, false);
     }
 
-    public static String[] a(String string2, boolean bl2) {
-        return b.b(string2, bl2);
-    }
 
     public static boolean i(String string2) {
         return b.g(string2);
     }
 
-    public static j j(String string2) {
-        return b.i(string2);
-    }
 
-    public static j a(File file) {
-        return b.j(file.getAbsolutePath());
-    }
 
     public static j k(String string2) {
         return b.j(string2);
     }
 
-    public static OutputStream a(File file, boolean bl2) throws FileNotFoundException {
-        return b.c(file.getAbsolutePath(), bl2);
-    }
 
-    public static OutputStream b(String string2, boolean bl2) throws FileNotFoundException {
-        return b.c(string2, bl2);
-    }
 
-    public static boolean l(String string2) {
-        return b.k(string2);
-    }
 
-    public static String d() {
-        return b.b();
-    }
 
     public static String e() {
         return b.c();
@@ -127,9 +73,6 @@ public class a {
         return b.l(string2);
     }
 
-    public static File a(String string2, String string3, boolean bl2) {
-        return b.a(string2, string3, bl2);
-    }
 
     public static boolean a(File file, File file2) {
         if (l.av() && file2.exists()) {
@@ -138,21 +81,9 @@ public class a {
         return file.renameTo(file2);
     }
 
-    public static boolean b(File file, File file2) {
-        return b.a(file, file2);
-    }
 
-    public static boolean b(File file) {
-        return b.b(file);
-    }
 
-    public static String n(String string2) {
-        return b.m(string2);
-    }
 
-    public static boolean f() {
-        return b.e();
-    }
 
     public static String o(String string2) {
         return b.n(string2);
@@ -162,13 +93,7 @@ public class a {
         return b.o(string2);
     }
 
-    public static File a(Context context, String string2, String string3) throws IOException {
-        return File.createTempFile(string2, string3);
-    }
 
-    public static void c(File file) {
-        b.a(file);
-    }
 
     static {
         b = a = new c();

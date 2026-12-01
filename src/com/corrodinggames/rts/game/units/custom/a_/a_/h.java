@@ -3,13 +3,9 @@
  */
 package com.corrodinggames.rts.game.units.custom.a_.a_;
 
-import android.graphics.PointF;
-import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.a;
 import com.corrodinggames.rts.game.units.custom.a_.d;
 import com.corrodinggames.rts.game.units.custom.bo;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean$ReturnType;
@@ -17,8 +13,6 @@ import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$CachedWriter;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$MemoryNames;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$MemoryWriter;
-import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableData;
-import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableDataArray;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableDefinition;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.VariableScope$VariableName;
 import com.corrodinggames.rts.gameFramework.utility.ab;
@@ -67,41 +61,6 @@ extends a {
         }
     }
 
-    @Override
-    public boolean a(j j2, s s2, PointF pointF, am am2, int n2) {
-        am am3;
-        if (this.a != null) {
-            this.a.writeToUnit(j2);
-        }
-        if (this.b) {
-            am3 = j2.bu;
-            j2.bu = j2.bv;
-            j2.bv = am3;
-        }
-        if (this.c != null) {
-            am3 = this.c.readUnit(j2);
-            j2.bu = am3 = VariableScope.getSafeUnitReferenceForStorage(am3);
-        }
-        if (this.d != null) {
-            am3 = this.d.readUnit(j2);
-            j2.bv = am3 = VariableScope.getSafeUnitReferenceForStorage(am3);
-        }
-        if (this.e != null) {
-            h.a(j2, this.e);
-        }
-        return true;
-    }
 
-    public static void a(j j2, VariableScope$MemoryNames variableScope$MemoryNames) {
-        if (j2.bw == null) {
-            return;
-        }
-        for (VariableScope$VariableName variableScope$VariableName : variableScope$MemoryNames.names) {
-            VariableScope$VariableData variableScope$VariableData = j2.bw.getDataObjectRaw(variableScope$VariableName);
-            if (variableScope$VariableData == null || !(variableScope$VariableData instanceof VariableScope$VariableDataArray)) continue;
-            VariableScope$VariableDataArray variableScope$VariableDataArray = (VariableScope$VariableDataArray)variableScope$VariableData;
-            variableScope$VariableDataArray.shrink();
-        }
-    }
 }
 

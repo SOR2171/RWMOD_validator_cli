@@ -8,7 +8,6 @@ import com.corrodinggames.rts.gameFramework.f;
 import com.corrodinggames.rts.gameFramework.l;
 import com.corrodinggames.rts.gameFramework.utility.ag;
 import com.corrodinggames.rts.gameFramework.utility.j;
-import java.io.File;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.io.InputStream;
@@ -62,9 +61,6 @@ public class ah {
         }
     }
 
-    public static ZipFile a(InputStream inputStream, Charset charset) throws IOException {
-        throw new IOException("Streamed SAF zip not supported in standard-filesystem mode");
-    }
 
     public static ZipFile a(String string2, Charset charset) throws IOException {
         Class[] classArray = new Class[]{String.class, Charset.class};
@@ -243,14 +239,6 @@ public class ah {
         return string2;
     }
 
-    public long h(String string2) {
-        ZipEntry zipEntry = this.f(string2);
-        if (zipEntry == null) {
-            this.a("getEntrySize: File not found: " + string2);
-            return -1L;
-        }
-        return zipEntry.getSize();
-    }
 
     public j i(String string2) {
         j j2;

@@ -7,8 +7,6 @@ import com.corrodinggames.rts.game.units.custom.ay;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.l$1;
-import com.corrodinggames.rts.gameFramework.d.e;
-import com.corrodinggames.rts.gameFramework.w;
 import java.util.ArrayList;
 
 public strictfp class z {
@@ -57,19 +55,7 @@ public strictfp class z {
         this.b = arrayList.toArray(l.ge);
     }
 
-    public e a(float f2, float f3, float f4, float f5, w w2) {
-        return this.a(f2, f3, f4, f5, w2, 0, (short)0);
-    }
 
-    public e a(float f2, float f3, float f4, float f5, w w2, int n2, short s2) {
-        e e2 = null;
-        for (ay ay2 : this.b) {
-            e e3 = ay2.a(f2, f3, f4, f5, w2, n2, s2);
-            if (e3 == null || e2 != null) continue;
-            e2 = e3;
-        }
-        return e2;
-    }
 
     /* synthetic */ z(l l2, String string2, l$1 l$1) {
         this(l2, string2);

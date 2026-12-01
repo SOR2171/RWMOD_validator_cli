@@ -4,7 +4,6 @@
 package com.corrodinggames.rts.gameFramework.utility;
 
 import android.content.Context;
-import com.corrodinggames.rts.gameFramework.l;
 import java.io.File;
 import java.util.ArrayList;
 
@@ -18,9 +17,6 @@ public final class i {
         this.b();
     }
 
-    public void a() {
-        this.b();
-    }
 
     public void b() {
         synchronized (this) {

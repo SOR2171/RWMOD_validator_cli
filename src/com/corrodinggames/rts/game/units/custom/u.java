@@ -3,14 +3,10 @@
  */
 package com.corrodinggames.rts.game.units.custom;
 
-import android.graphics.PointF;
 import com.corrodinggames.rts.game.units.a_.s;
 import com.corrodinggames.rts.game.units.a_.w;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.bo;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
-import com.corrodinggames.rts.gameFramework.j_.ad;
 import com.corrodinggames.rts.gameFramework.utility.m;
 
 public strictfp class u {
@@ -38,32 +34,7 @@ public strictfp class u {
         this.b = m2;
     }
 
-    public void a(j j2, PointF pointF, am am2, int n2, int n3) {
-        if (this.b == null) {
-            ad.g("Action on " + j2.dt().i() + " has not been linked");
-            return;
-        }
-        for (s s2 : this.b) {
-            j2.a(s2, pointF, am2, n2, n3);
-        }
-    }
 
-    public m<s> a() {
-        if (this.b == null) {
-            ad.g("Action on [" + this.d + "]" + this.c + " has not been linked");
-            return new m<>();
-        }
-        return this.b;
-    }
 
-    public void a(j j2, PointF pointF, am am2) {
-        if (this.b == null) {
-            ad.g("Action on " + j2.dt().i() + " has not been linked");
-            return;
-        }
-        for (s s2 : this.b) {
-            j2.dL.a((w)s2, false, pointF, am2);
-        }
-    }
 }
 

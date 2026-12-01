@@ -5,7 +5,6 @@ package com.corrodinggames.rts.game.units.custom;
 
 import com.corrodinggames.rts.game.units.custom.bc;
 import com.corrodinggames.rts.gameFramework.h.a;
-import com.corrodinggames.rts.gameFramework.l;
 import java.util.ArrayList;
 
 public class bb {
@@ -27,40 +26,12 @@ public class bb {
         return bb2;
     }
 
-    public static bb b(String string2) {
-        bb bb2 = new bb();
-        bb2.e = string2;
-        bb2.b();
-        return bb2;
-    }
 
     public bb() {
     }
 
-    public bb(bc[] bcArray) {
-        this.b = bcArray;
-    }
 
-    public boolean a() {
-        if (this.b != null) {
-            for (bc bc2 : this.b) {
-                if (bc2.b == null || "".equals(bc2.b)) continue;
-                return false;
-            }
-        }
-        return true;
-    }
 
-    public void a(String string2, String string3) {
-        if (this.b != null) {
-            for (bc bc2 : this.b) {
-                bc2.a(string2, string3);
-            }
-        } else {
-            l.b("LocaleString: replaceAll with null strings");
-        }
-        this.d = -1;
-    }
 
     public String b() {
         if (this.d == com.corrodinggames.rts.gameFramework.h.a.c) {

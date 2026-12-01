@@ -3,7 +3,6 @@
  */
 package com.corrodinggames.rts.game.units.custom;
 
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.ak;
 import com.corrodinggames.rts.game.units.custom.aq;
 import com.corrodinggames.rts.game.units.custom.ar;
@@ -12,7 +11,6 @@ import com.corrodinggames.rts.game.units.custom.bc;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBooleanLoader;
-import com.corrodinggames.rts.game.units.y;
 import com.corrodinggames.rts.gameFramework.h.a;
 import java.util.ArrayList;
 
@@ -128,31 +126,7 @@ public class aj {
         return arrayList.toArray(new ak[0]);
     }
 
-    public String a(am am2) {
-        if (!(am2 instanceof y)) {
-            return "<No unit>:" + this.d;
-        }
-        y y2 = (y)am2;
-        StringBuffer stringBuffer = new StringBuffer();
-        for (ak ak2 : this.b) {
-            stringBuffer.append(ak2.a(y2));
-        }
-        return stringBuffer.toString();
-    }
 
-    public String b(am am2) {
-        if (this.e == com.corrodinggames.rts.gameFramework.h.a.c) {
-            if (this.b != null) {
-                return this.a(am2);
-            }
-            return this.d;
-        }
-        this.a(false);
-        if (this.b != null) {
-            return this.a(am2);
-        }
-        return this.d;
-    }
 
     public String b() {
         if (this.e == com.corrodinggames.rts.gameFramework.h.a.c) {

@@ -7,9 +7,6 @@ public class a {
         return key;
     }
 
-    public static String b() {
-        return "en";
-    }
 
     public static String c() {
         return "en";

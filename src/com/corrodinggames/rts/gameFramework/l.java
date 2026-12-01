@@ -108,8 +108,6 @@ public class l {
     public static boolean au() { return false; }
     public static boolean az() { return false; }
     public static boolean ax() { return false; }
-    public static boolean C() { return false; }
-    public static boolean D() { return false; }
 
     public String u() { return gameVersion; }
     public boolean d() { return false; }
@@ -117,14 +115,9 @@ public class l {
     public boolean O() { return false; }
     public boolean N() { return false; }
     public boolean as() { return true; }
-    public boolean n() { return false; }
-    public boolean E() { return true; }
 
-    public void e() {}
-    public void x() {}
     public void h(String s) {}
 
-    public static long V() { return System.currentTimeMillis(); }
     public static String U() { return ""; }
 
     public static void e(String s) {
@@ -143,26 +136,17 @@ public class l {
         if (verboseLogging) System.err.println("[ERR] " + s);
     }
 
-    public static void n(String s) {
-        b(s);
-    }
 
     public static void g(String s) {
         capturedLogs.add(s);
         if (verboseLogging) System.out.println("[DBG] " + s);
     }
 
-    public static void a(String s, Throwable t) {
-        b(s + (t != null ? ": " + t.getMessage() : ""));
-    }
 
     public static void c(Exception e) {
         if (verboseLogging && e != null) e.printStackTrace();
     }
 
-    public static void a(u type, Throwable t) {
-        b("Error: " + (t != null ? t.getMessage() : "unknown"));
-    }
 
     public void i(String s) {
         capturedErrors.add(s);
@@ -174,10 +158,5 @@ public class l {
         if (verboseLogging) System.err.println("[ALERT] " + s);
     }
 
-    public void c(String title, String body) {
-        capturedErrors.add(title + ": " + body);
-        if (verboseLogging) System.err.println("[" + title + "] " + body);
-    }
 
-    public void d(String s) {}
 }

@@ -8,12 +8,10 @@ import com.corrodinggames.rts.gameFramework.f;
 import com.corrodinggames.rts.gameFramework.l;
 import com.corrodinggames.rts.gameFramework.utility.ae;
 import com.corrodinggames.rts.gameFramework.utility.af;
-import com.corrodinggames.rts.gameFramework.utility.ag$1;
 import com.corrodinggames.rts.gameFramework.utility.ah;
 import com.corrodinggames.rts.gameFramework.utility.j;
 import java.io.File;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -91,11 +89,6 @@ extends af {
         return ah2.d(ag.l(string2));
     }
 
-    @Override
-    public boolean e(String string2) {
-        ag.h("createDirectory not supported in zip files: " + string2);
-        return false;
-    }
 
     @Override
     public String[] b(String string2) {
@@ -106,16 +99,6 @@ extends af {
         return ah2.e(ag.l(string2));
     }
 
-    @Override
-    public long a(String string2, boolean bl2) {
-        ah ah2 = ag.d(string2, bl2);
-        if (ah2 == null) {
-            return -1L;
-        }
-        String string3 = ag.l(string2);
-        long l2 = ah2.h(string3);
-        return l2;
-    }
 
     @Override
     public j b(String string2, boolean bl2) {
@@ -139,23 +122,8 @@ extends af {
         return file.lastModified();
     }
 
-    @Override
-    public OutputStream c(String string2, boolean bl2) {
-        ag.h("writableOutputSteam not supported in zip files: " + string2);
-        return null;
-    }
 
-    @Override
-    public boolean a(String string2, String string3) {
-        ag.h("Rename not supported in zip files: " + string2 + " to " + string3);
-        return false;
-    }
 
-    @Override
-    public boolean c(String string2) {
-        ag.h("Delete not supported in zip files: " + string2);
-        return false;
-    }
 
     public static String j(String string2) {
         int end = findArchiveEnd(string2);
@@ -205,22 +173,7 @@ extends af {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    public static void e(String string2, boolean bl2) {
-        String string3 = ag.j(string2);
-        HashMap hashMap = a;
-        synchronized (hashMap) {
-            ah ah2 = (ah)a.remove(string3);
-            if (ah2 != null) {
-                l.e("Closing zip file: " + string3);
-                ag$1 ag$1 = new ag$1(string3, ah2);
-                new Thread(ag$1).start();
-            }
-        }
-    }
 
-    public void k(String string2) {
-        ag.e(string2, false);
-    }
 
     @Override
     public void a() {

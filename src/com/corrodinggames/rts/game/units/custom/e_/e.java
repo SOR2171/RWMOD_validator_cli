@@ -13,9 +13,5 @@ public strictfp final class e {
         this.a = a2;
     }
 
-    public e(a a2, double d2) {
-        this.a = a2;
-        this.b = d2;
-    }
 }
 

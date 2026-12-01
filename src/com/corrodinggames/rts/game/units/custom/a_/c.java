@@ -4,14 +4,12 @@
 package com.corrodinggames.rts.game.units.custom.a_;
 
 import com.corrodinggames.rts.game.units.a_.a;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.d;
 import com.corrodinggames.rts.game.units.custom.aj;
 import com.corrodinggames.rts.game.units.custom.d_.b;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.game.units.custom.p;
 import com.corrodinggames.rts.game.units.y;
-import com.corrodinggames.rts.gameFramework.f_.an;
 import com.corrodinggames.rts.gameFramework.l;
 
 public class c
@@ -85,94 +83,12 @@ extends a {
         return c2;
     }
 
-    @Override
-    public boolean a(am am2) {
-        return this.i;
-    }
 
-    @Override
-    public boolean b(am am2) {
-        return this.a(am2, -1);
-    }
 
-    public boolean a(am am2, int n2) {
-        if (this.c != null && (n2 == -1 || n2 == 1)) {
-            if (!(am2 instanceof y)) {
-                com.corrodinggames.rts.gameFramework.l.n("CustomActionConfig lockedInGame:" + am2.r().i() + " is not a OrderableUnit unit");
-                return false;
-            }
-            if (this.c.read((y)am2)) {
-                return true;
-            }
-        }
-        if (this.e != null && (n2 == -1 || n2 == 2)) {
-            if (!(am2 instanceof y)) {
-                com.corrodinggames.rts.gameFramework.l.n("CustomActionConfig lockedInGame:" + am2.r().i() + " is not a OrderableUnit unit");
-                return false;
-            }
-            if (this.e.read((y)am2)) {
-                return true;
-            }
-        }
-        if (this.g != null && (n2 == -1 || n2 == 3)) {
-            if (!(am2 instanceof y)) {
-                com.corrodinggames.rts.gameFramework.l.n("CustomActionConfig lockedInGame:" + am2.r().i() + " is not a OrderableUnit unit");
-                return false;
-            }
-            if (this.g.read((y)am2)) {
-                return true;
-            }
-        }
-        return false;
-    }
 
-    @Override
-    public String c(am am2) {
-        if (this.a(am2, 1) && this.d != null) {
-            return this.d.b(am2);
-        }
-        if (this.a(am2, 2) && this.f != null) {
-            return this.f.b(am2);
-        }
-        if (this.a(am2, 3) && this.h != null) {
-            return this.h.b(am2);
-        }
-        return null;
-    }
 
-    @Override
-    public boolean a(am am2, boolean bl2) {
-        if (this.b != null) {
-            if (!(am2 instanceof y)) {
-                com.corrodinggames.rts.gameFramework.l.n("CustomActionConfig isAvailable:" + am2.r().i() + " is not a OrderableUnit unit");
-                return true;
-            }
-            if (bl2) {
-                return an.a(this.b, (y)am2);
-            }
-            return this.b.read((y)am2);
-        }
-        return true;
-    }
 
-    @Override
-    public boolean d(am am2) {
-        if (this.j != null) {
-            if (!(am2 instanceof y)) {
-                com.corrodinggames.rts.gameFramework.l.n("CustomActionConfig isGuiBlinking:" + am2.r().i() + " is not a OrderableUnit unit");
-                return true;
-            }
-            return this.j.read((y)am2);
-        }
-        return false;
-    }
 
-    @Override
-    public void a(am am2, am am3) {
-        if (this.l != null) {
-            this.l.h(am2);
-        }
-    }
 
     @Override
     public b a() {

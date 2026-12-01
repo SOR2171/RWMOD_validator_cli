@@ -6,7 +6,6 @@ package com.corrodinggames.rts.game.units.custom.a_.a_;
 import android.graphics.PointF;
 import com.corrodinggames.rts.game.q;
 import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.au;
 import com.corrodinggames.rts.game.units.av;
 import com.corrodinggames.rts.game.units.custom.a_.a;
@@ -21,7 +20,6 @@ import com.corrodinggames.rts.game.units.custom.v;
 import com.corrodinggames.rts.gameFramework.f;
 import com.corrodinggames.rts.gameFramework.utility.ab;
 import com.corrodinggames.rts.gameFramework.utility.m;
-import com.corrodinggames.rts.gameFramework.w;
 
 public class b
 extends a {
@@ -156,144 +154,6 @@ extends a {
         }
     }
 
-    public au a(j j2, float f2, float f3, am am2, int n2) {
-        au au2;
-        if (this.s == 0.0f) {
-            au2 = v;
-            au2.e();
-        } else if (this.e) {
-            au2 = j2.ao();
-            j2.aD();
-            j2.aB();
-        } else {
-            au2 = j2.ap();
-        }
-        if (this.c == av.a) {
-            au2.a(f2, f3);
-        } else if (this.c == av.h) {
-            au2.b(f2, f3);
-        } else if (this.c == av.k && am2 != null) {
-            au2.c(am2);
-        } else if (this.c == av.n && am2 != null) {
-            au2.e(am2);
-        } else if (this.c == av.e && am2 != null) {
-            au2.g(am2);
-        } else if (this.c == av.i && am2 != null) {
-            au2.h(am2);
-        } else if (this.c == av.b && am2 != null) {
-            au2.a(am2);
-        } else if (this.c == av.g && am2 != null) {
-            au2.f(am2);
-        } else if (this.c == av.d && am2 != null) {
-            au2.b(am2);
-        } else if (this.c == av.m && am2 != null) {
-            au2.d(am2);
-        } else if (this.c == av.c) {
-            au2.a(f2, f3, this.d.c(), 1);
-        } else {
-            j2.ay();
-        }
-        au2.l = this.s;
-        au2.n = true;
-        if (this.u != null) {
-            PointF pointF = new PointF(au2.g(), au2.h());
-            this.u.a(j2, pointF, au2.i(), n2 + 1, 0);
-        }
-        return au2;
-    }
 
-    @Override
-    public boolean a(j j2, s s2, PointF pointF, am am2, int n2) {
-        if (this.a) {
-            j2.az();
-        } else if (this.b) {
-            j2.ay();
-        }
-        if (this.c != null) {
-            if (this.r != null) {
-                am am3 = this.r.readUnit(j2);
-                if (am3 != null) {
-                    this.a(j2, am3.eo, am3.ep, am3, n2);
-                } else if (this.t != null) {
-                    this.t.a(j2, pointF, am2, n2 + 1, 0);
-                }
-            } else if (this.n) {
-                if (pointF == null) {
-                    if (this.t != null) {
-                        this.t.a(j2, pointF, am2, n2 + 1, 0);
-                    }
-                } else {
-                    this.a(j2, pointF.a, pointF.b, null, n2);
-                }
-            } else if (this.o != null || this.p != null || this.q != null) {
-                float f2 = j2.eo;
-                float f3 = j2.ep;
-                if (this.o != null) {
-                    f2 += this.o.a;
-                    f3 += this.o.b;
-                }
-                if (this.p != null) {
-                    float f4 = this.p.a;
-                    float f5 = this.p.b;
-                    float f6 = com.corrodinggames.rts.gameFramework.f.k(j2.cg);
-                    float f7 = com.corrodinggames.rts.gameFramework.f.j(j2.cg);
-                    float f8 = f6 * f5 - f7 * f4;
-                    float f9 = f7 * f5 + f6 * f4;
-                    f2 += f8;
-                    f3 += f9;
-                }
-                if (this.q != null) {
-                    int n3 = n2;
-                    f2 += (float)com.corrodinggames.rts.gameFramework.f.a((w)j2, -((int)this.q.a), (int)this.q.a, n3 + 1);
-                    f3 += (float)com.corrodinggames.rts.gameFramework.f.a((w)j2, -((int)this.q.b), (int)this.q.b, n3 + 2);
-                }
-                this.a(j2, f2, f3, null, n2);
-            } else if (this.i) {
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.c = this.l * this.l;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.b = this.j;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.d = false;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.h = null;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.e = this.k;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.a = this.m;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.f = true;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.g.clear();
-                com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-                l2.cc.a(j2.eo, j2.ep, this.l, j2, 0.0f, w);
-                if (com.corrodinggames.rts.game.units.custom.a_.a_.b.w.g.size() == 0) {
-                    if (this.t != null) {
-                        this.t.a(j2, pointF, am2, n2 + 1, 0);
-                    }
-                } else {
-                    m m2 = com.corrodinggames.rts.game.units.custom.a_.a_.b.w.g;
-                    int n4 = com.corrodinggames.rts.gameFramework.f.a((w)j2, 0, m2.size(), 0);
-                    ++j2.bC;
-                    if (n4 > m2.size() - 1) {
-                        n4 = m2.size() - 1;
-                    }
-                    am am4 = (am)m2.get(n4);
-                    this.a(j2, am4.eo, am4.ep, am4, n2);
-                }
-            } else {
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.c = this.h * this.h;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.b = this.f;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.d = false;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.h = null;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.e = this.g;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.a = this.m;
-                com.corrodinggames.rts.game.units.custom.a_.a_.b.w.f = false;
-                com.corrodinggames.rts.gameFramework.l l3 = com.corrodinggames.rts.gameFramework.l.B();
-                l3.cc.a(j2.eo, j2.ep, this.h, j2, 0.0f, w);
-                if (com.corrodinggames.rts.game.units.custom.a_.a_.b.w.h == null) {
-                    if (this.t != null) {
-                        this.t.a(j2, pointF, am2, n2 + 1, 0);
-                    }
-                } else {
-                    am am5 = com.corrodinggames.rts.game.units.custom.a_.a_.b.w.h;
-                    this.a(j2, am5.eo, am5.ep, am5, n2);
-                }
-            }
-        }
-        return true;
-    }
 }
 

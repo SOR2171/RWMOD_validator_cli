@@ -4,8 +4,6 @@
 package com.corrodinggames.rts.game.units.custom;
 
 import com.corrodinggames.rts.game.f;
-import com.corrodinggames.rts.game.units.am;
-import com.corrodinggames.rts.game.units.custom.bh;
 import com.corrodinggames.rts.game.units.custom.bj;
 import com.corrodinggames.rts.game.units.custom.bk;
 import com.corrodinggames.rts.game.units.custom.bo;
@@ -161,71 +159,6 @@ public class bi {
         return n2;
     }
 
-    public void a(float f2, float f3, float f4, float f5, am am2, m m2, boolean bl2, int n2, f f6, am am3) {
-        if (this.a == null || this.a.size() == 0) {
-            return;
-        }
-        int n3 = 0;
-        int n4 = 0;
-        if (am2 == null) {
-            com.corrodinggames.rts.gameFramework.l.e("projectile spawn At: Skipping, source unit required");
-            return;
-        }
-        for (bk bk2 : this.a) {
-            bh bh2 = bk2.a.f();
-            if (bh2 == null) {
-                com.corrodinggames.rts.gameFramework.l.e("projectile spawn At: Skipping, projectileType==null");
-                continue;
-            }
-            for (int i2 = 0; i2 < bk2.b; ++i2) {
-                float f7;
-                if (bk2.c < 1.0f && (f7 = com.corrodinggames.rts.gameFramework.f.a(am2, 0.0f, 1.0f, ++n4)) > bk2.c || n3 >= bk2.d || n2 > bk2.n) continue;
-                f7 = f2 + bk2.e;
-                float f8 = f3 + bk2.f;
-                float f9 = f4 + bk2.g;
-                float f10 = f5 + bk2.h;
-                if (bk2.m != 0.0f) {
-                    f10 += com.corrodinggames.rts.gameFramework.f.a(am2, -bk2.m, bk2.m, n4 * 4 + 3);
-                }
-                if (bk2.k != 0.0f) {
-                    f7 += com.corrodinggames.rts.gameFramework.f.a(am2, -bk2.k, bk2.k, n4 * 2 + 1);
-                }
-                if (bk2.l != 0.0f) {
-                    f8 += com.corrodinggames.rts.gameFramework.f.a(am2, -bk2.l, bk2.l, n4 * 3 + 2);
-                }
-                if (bk2.i != 0.0f || bk2.j != 0.0f) {
-                    float f11 = com.corrodinggames.rts.gameFramework.f.k(f5);
-                    float f12 = com.corrodinggames.rts.gameFramework.f.j(f5);
-                    float f13 = bk2.i;
-                    float f14 = bk2.j;
-                    f7 += f11 * f14 - f12 * f13;
-                    f8 += f12 * f14 + f11 * f13;
-                }
-                int n5 = -1;
-                f f15 = j.a(am2, n5, bh2, f7, f8, f9, f10);
-                f15.aD = n2;
-                if (f6 != null && am2 != null) {
-                    bh2.a(am2, f15, f6.l, f6.n, f6.o, -1.0f);
-                }
-                this.a(f15, bk2, am2, f6, am3);
-                ++n3;
-                if (m2 == null) continue;
-                m2.add(f15);
-            }
-        }
-    }
 
-    public void a(f f2, bk bk2, am am2, f f3, am am3) {
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        bi.b.a = f2;
-        bi.b.b = bk2;
-        bi.b.c = am2;
-        bi.b.d = f3;
-        bi.b.e = am3;
-        float f4 = f2.eo;
-        float f5 = f2.ep;
-        float f6 = 100.0f;
-        l2.cc.a(f4, f5, f6, null, 0.0f, b);
-    }
 }
 

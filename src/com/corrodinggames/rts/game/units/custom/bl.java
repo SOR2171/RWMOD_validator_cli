@@ -10,7 +10,6 @@ import java.util.ArrayList;
 
 public class bl {
     ArrayList<bm> a = new ArrayList<>();
-    int b;
 
     public void a(float f2) {
         for (bm bm2 : this.a) {
@@ -18,31 +17,8 @@ public class bl {
         }
     }
 
-    public boolean a() {
-        return this.a(0.0f, 0.0f, 1.0f, true);
-    }
 
-    public boolean a(float f2, float f3, float f4) {
-        return this.a(f2, f3, f4, false);
-    }
 
-    public boolean a(float f2, float f3, float f4, boolean bl2) {
-        if (this.a.size() == 0) {
-            return false;
-        }
-        if (this.b >= this.a.size()) {
-            this.b = 0;
-        }
-        bm bm2 = (bm)this.a.get(this.b);
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        if (bl2) {
-            l2.bM.c(bm2.a, bm2.b);
-        } else {
-            l2.bM.a(bm2.a, bm2.b, f2, f3);
-        }
-        ++this.b;
-        return true;
-    }
 
     public static bl a(l l2, String string2) {
         return bl.a(l2, string2, null);

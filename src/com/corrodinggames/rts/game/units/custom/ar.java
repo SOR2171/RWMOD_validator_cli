@@ -4,7 +4,6 @@
 package com.corrodinggames.rts.game.units.custom;
 
 import com.corrodinggames.rts.game.units.custom.ak;
-import com.corrodinggames.rts.game.units.y;
 
 public class ar
 extends ak {
@@ -14,9 +13,5 @@ extends ak {
         this.a = string2;
     }
 
-    @Override
-    String a(y y2) {
-        return this.a;
-    }
 }
 

@@ -5,7 +5,6 @@ package com.corrodinggames.rts.game.units.custom;
 
 import com.corrodinggames.rts.game.units.custom.aq;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
-import com.corrodinggames.rts.game.units.y;
 
 public class ao
 extends aq {
@@ -13,9 +12,5 @@ extends aq {
         super(logicBoolean);
     }
 
-    @Override
-    String a(y y2) {
-        return this.a.readString(y2);
-    }
 }
 

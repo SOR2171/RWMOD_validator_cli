@@ -24,19 +24,7 @@ extends a {
         return am2.bX.o;
     }
 
-    @Override
-    public void a(am am2, double d2) {
-        am2.bX.o = d2;
-    }
 
-    @Override
-    public void b(am am2, double d2) {
-        am2.bX.o += d2;
-    }
 
-    @Override
-    public String a(boolean bl2) {
-        return "$";
-    }
 }
 

@@ -21,14 +21,6 @@ extends a {
         return am2.cu;
     }
 
-    @Override
-    public void a(am am2, double d2) {
-        am2.o((float)d2);
-    }
 
-    @Override
-    public void b(am am2, double d2) {
-        am2.o(am2.cu + (float)d2);
-    }
 }
 

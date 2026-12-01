@@ -27,8 +27,5 @@ extends w {
         }
     }
 
-    public bh f() {
-        return this.h;
-    }
 }
 

@@ -3,7 +3,6 @@
  */
 package com.corrodinggames.rts.game.units.custom.logicBooleans;
 
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.BooleanParseException;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.CompareJoinerBoolean$CompareEqualBoolean;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.CompareJoinerBoolean$CompareGreaterThanNumbers;
@@ -78,21 +77,6 @@ extends LogicBoolean {
         return string2;
     }
 
-    @Override
-    public String getDebugDetails(j j2) {
-        String string2 = "(";
-        boolean bl2 = true;
-        for (LogicBoolean logicBoolean : this.children) {
-            if (bl2) {
-                bl2 = false;
-            } else {
-                string2 = string2 + " " + this.type() + " ";
-            }
-            string2 = string2 + logicBoolean.getDebugDetails(j2);
-        }
-        string2 = string2 + ")";
-        return string2;
-    }
 
     @Override
     public final void validate(String string2, String string3, String string4, LogicBooleanLoader$LogicBooleanContext logicBooleanLoader$LogicBooleanContext, boolean bl2) {

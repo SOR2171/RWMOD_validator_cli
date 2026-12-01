@@ -160,111 +160,9 @@ public class ag {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    public static boolean a(com.corrodinggames.rts.gameFramework.utility.m<com.corrodinggames.rts.game.units.custom.l> m2) {
-        com.corrodinggames.rts.gameFramework.l l2 = com.corrodinggames.rts.gameFramework.l.B();
-        boolean bl2 = false;
-        boolean bl3 = false;
-        boolean bl4 = false;
-        ArrayList arrayList = new ArrayList(com.corrodinggames.rts.game.units.custom.l.c);
-        ArrayList arrayList2 = new ArrayList(com.corrodinggames.rts.game.units.custom.l.d);
-        com.corrodinggames.rts.gameFramework.utility.m<com.corrodinggames.rts.game.units.custom.l> m3 = new com.corrodinggames.rts.gameFramework.utility.m<>();
-        String string2 = null;
-        for (com.corrodinggames.rts.game.units.custom.l l3 : m2) {
-            com.corrodinggames.rts.game.units.custom.l l4 = ag.a(l3);
-            if (l4 == null) {
-                com.corrodinggames.rts.gameFramework.l.e("Failed to apply changes to unit type: " + l3.M);
-                bl2 = true;
-                if (string2 != null || s == null) continue;
-                string2 = s;
-                continue;
-            }
-            com.corrodinggames.rts.gameFramework.l.e("Changes applied to unit type: " + l3.M);
-            bl3 = true;
-            m3.add(l4);
-        }
-        if (string2 != null && com.corrodinggames.rts.gameFramework.l.at()) {
-            l2.c("Unit errors", string2);
-        }
-        if (bl3 && !ag.c(false)) {
-            bl2 = true;
-        }
-        if (bl3 && !bl2) {
-            com.corrodinggames.rts.game.units.custom.l.e = null;
-            ag.e();
-            s = null;
-            com.corrodinggames.rts.game.n.P();
-            com.corrodinggames.rts.gameFramework.f_.g.K();
-            bl4 = true;
-            if (!bl2) {
-                for (com.corrodinggames.rts.game.units.custom.l l3 : m3) {
-                    if (l3.gt.size() <= 0) continue;
-                    l2.a(l3.gt.size() + " Warning(s) loading: " + l3.b() + " \n" + (String)l3.gt.get(0), 1);
-                    l3.gt.clear();
-                    bl4 = false;
-                    break;
-                }
-            }
-        }
-        if (bl2) {
-            com.corrodinggames.rts.gameFramework.l.e("Failed to load some units, keeping old config");
-            ArrayList arrayList3 = com.corrodinggames.rts.game.units.custom.l.c;
-            synchronized (arrayList3) {
-                com.corrodinggames.rts.game.units.custom.l.c.clear();
-                com.corrodinggames.rts.game.units.custom.l.c.addAll(arrayList);
-            }
-            com.corrodinggames.rts.game.units.custom.l.d = arrayList2;
-        }
-        return bl4;
-    }
 
-    public static void b() {
-        com.corrodinggames.rts.gameFramework.utility.m m2 = new com.corrodinggames.rts.gameFramework.utility.m();
-        b = 0;
-        c = 0;
-        d = 0;
-        for (am am2 : am.bF()) {
-            com.corrodinggames.rts.game.units.as as2 = am2.r();
-            if (!(as2 instanceof com.corrodinggames.rts.game.units.custom.l) || m2.contains(as2)) continue;
-            m2.add((com.corrodinggames.rts.game.units.custom.l)as2);
-        }
-        if (m2.size() > 0) {
-            boolean bl2 = ag.a(m2);
-        }
-    }
 
-    public static void c() {
-        boolean bl2 = false;
-        com.corrodinggames.rts.gameFramework.utility.m m2 = new com.corrodinggames.rts.gameFramework.utility.m();
-        for (com.corrodinggames.rts.game.units.custom.l l2 : com.corrodinggames.rts.game.units.custom.l.c) {
-            boolean bl3 = false;
-            for (aa aa2 : l2.k) {
-                long l3 = aa2.a(false);
-                if (l3 == aa2.a) continue;
-                bl3 = true;
-                aa2.a = l3;
-            }
-            if (!bl3) continue;
-            if (!bl2) {
-                com.corrodinggames.rts.gameFramework.l.e("Detected unit changes");
-                bl2 = true;
-            }
-            m2.add(l2);
-        }
-        if (m2.size() > 0) {
-            ag.a(m2);
-        }
-    }
 
-    public static void d() {
-        if (com.corrodinggames.rts.game.units.custom.l.e != null) {
-            com.corrodinggames.rts.gameFramework.l.e("applyPendingNetworkUnits: Applying new network units from server (" + com.corrodinggames.rts.game.units.custom.l.e.size() + " units)");
-            com.corrodinggames.rts.game.units.custom.l.d = com.corrodinggames.rts.game.units.custom.l.e;
-            com.corrodinggames.rts.game.units.custom.l.e = null;
-            ag.e();
-        } else {
-            com.corrodinggames.rts.gameFramework.l.e("applyPendingNetworkUnits: no server units list found");
-        }
-    }
 
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
@@ -401,73 +299,7 @@ public class ag {
     /*
      * WARNING - Removed try catching itself - possible behaviour change.
      */
-    public static com.corrodinggames.rts.game.units.custom.l a(com.corrodinggames.rts.game.units.custom.l l2) {
-        Cloneable cloneable;
-        String string2;
-        com.corrodinggames.rts.game.units.custom.l l3;
-        block14: {
-            String string3 = l2.D;
-            com.corrodinggames.rts.gameFramework.l l4 = com.corrodinggames.rts.gameFramework.l.B();
-            l3 = null;
-            string2 = null;
-            if (l2.J != null) {
-                string2 = l2.J.R;
-            }
-            cloneable = n;
-            synchronized (cloneable) {
-                n.clear();
-            }
-            s = null;
-            try {
-                l3 = ag.a(string3, l2.J, l2.K, l2.L);
-            }
-            catch (RuntimeException runtimeException) {
-                runtimeException.printStackTrace();
-                if (s != null) break block14;
-                String string4 = "Error loading unit:" + ag.a(l2.J, string3, true) + "\n" + runtimeException.getMessage();
-                l4.a(string4, 1);
-            }
-        }
-        if (l3 == null && l2.J != null) {
-            l2.J.R = string2;
-        }
-        if (l3 != null) {
-            cloneable = com.corrodinggames.rts.game.units.custom.l.c;
-            synchronized (cloneable) {
-                com.corrodinggames.rts.game.units.custom.l.c.remove(l2);
-            }
-            ag.a((com.corrodinggames.rts.game.units.as)l2, l3, true);
-            if (com.corrodinggames.rts.game.units.custom.l.d.remove(l2)) {
-                com.corrodinggames.rts.game.units.custom.l.d.add(l3);
-                if (l2.H != l3.H) {
-                    ++d;
-                }
-            } else {
-                com.corrodinggames.rts.gameFramework.l.e("Changed unit was not enabled (original not found in customUnitTypes)");
-            }
-            com.corrodinggames.rts.game.n.P();
-            com.corrodinggames.rts.gameFramework.f_.g.K();
-        }
-        return l3;
-    }
 
-    public static void a(com.corrodinggames.rts.game.units.as as2, com.corrodinggames.rts.game.units.custom.l l2, boolean bl2) {
-        for (am am2 : am.bF()) {
-            if (!(am2 instanceof com.corrodinggames.rts.game.units.custom.j)) continue;
-            com.corrodinggames.rts.game.units.custom.j j2 = (com.corrodinggames.rts.game.units.custom.j)am2;
-            if (j2.x == as2) {
-                com.corrodinggames.rts.game.n.b((am)j2);
-                j2.a(l2, false, bl2);
-                j2.S();
-                if (j2.dg() != null) {
-                    j2.dg().a(l2);
-                }
-                com.corrodinggames.rts.game.n.c(j2);
-            }
-            if (j2.z != as2) continue;
-            j2.z = l2;
-        }
-    }
 
     public static String a(ArrayList arrayList) {
         Integer n2;
@@ -497,20 +329,6 @@ public class ag {
         return s;
     }
 
-    public static boolean c(boolean bl2) {
-        ArrayList arrayList = com.corrodinggames.rts.game.units.custom.l.d;
-        ArrayList arrayList2 = bl2 ? ag.a(true) : com.corrodinggames.rts.game.units.custom.l.d;
-        boolean bl3 = true;
-        s = null;
-        com.corrodinggames.rts.game.units.custom.l.d = arrayList2;
-        ag.g();
-        if (s != null) {
-            bl3 = false;
-        }
-        com.corrodinggames.rts.game.units.custom.l.d = arrayList;
-        ag.g();
-        return bl3;
-    }
 
     /*
      * WARNING - Removed try catching itself - possible behaviour change.

@@ -11,11 +11,7 @@ import com.corrodinggames.rts.game.units.custom.e_.e;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.gameFramework.f;
 import com.corrodinggames.rts.gameFramework.f_.ae;
-import com.corrodinggames.rts.gameFramework.f_.an;
-import com.corrodinggames.rts.gameFramework.j_.as;
-import com.corrodinggames.rts.gameFramework.j_.k;
 import com.corrodinggames.rts.gameFramework.utility.ab;
-import java.io.IOException;
 
 public class b
 extends a
@@ -38,21 +34,6 @@ implements Comparable {
         return this.b;
     }
 
-    public int b() {
-        if (this.k == m) {
-            return this.b;
-        }
-        int n2 = this.b;
-        int n3 = this.k.b.a;
-        Object[] objectArray = this.k.b.a();
-        for (int i2 = 0; i2 < n3; ++i2) {
-            float f2;
-            e e2 = (e)objectArray[i2];
-            if (!(e2.b > 0.0) || (f2 = e2.a.b()) == 0.0f) continue;
-            n2 += (int)((double)f2 * e2.b);
-        }
-        return n2;
-    }
 
     public static b a(b b2, b b3) {
         b b4 = new b();
@@ -67,18 +48,6 @@ implements Comparable {
         return b4;
     }
 
-    public static b a(b b2, float f2) {
-        b b3 = new b();
-        b3.b = (int)((float)b2.b * f2);
-        b3.c = b2.c * f2;
-        b3.d = b2.d * f2;
-        b3.e = b2.e * f2;
-        b3.f = (int)((float)b2.f * f2);
-        if (!b2.k.c()) {
-            b3.k = com.corrodinggames.rts.game.units.custom.e_.f.b(b2.k, f2);
-        }
-        return b3;
-    }
 
     public static b a(int n2) {
         b b2 = new b();
@@ -262,63 +231,8 @@ implements Comparable {
         return b2;
     }
 
-    public int a(am am2, boolean bl2) {
-        int n2;
-        int n3 = 9999;
-        if (!bl2 && this.b > 0) {
-            n2 = (int)(am2.bX.o / (double)this.b);
-            n3 = com.corrodinggames.rts.gameFramework.f.c(n3, n2);
-        }
-        if (this.c > 0.0f) {
-            n2 = (int)(am2.cB / this.c);
-            n3 = com.corrodinggames.rts.gameFramework.f.c(n3, n2);
-        }
-        if (this.d > 0.0f) {
-            n2 = (int)(am2.cu / this.d);
-            n3 = com.corrodinggames.rts.gameFramework.f.c(n3, n2);
-        }
-        if (this.e > 0.0f) {
-            n2 = (int)(am2.cx / this.e);
-            n3 = com.corrodinggames.rts.gameFramework.f.c(n3, n2);
-        }
-        if (this.f > 0) {
-            n2 = am2.cE / this.f;
-            n3 = com.corrodinggames.rts.gameFramework.f.c(n3, n2);
-        }
-        if (!this.k.c()) {
-            n2 = com.corrodinggames.rts.game.units.custom.e_.f.a(this.k, am2);
-            n3 = com.corrodinggames.rts.gameFramework.f.c(n3, n2);
-        }
-        if (!this.f(am2)) {
-            n3 = 0;
-        }
-        return n3;
-    }
 
-    @Override
-    public boolean b(am am2, double d2) {
-        if (this.b > 0 && !am2.bX.a((double)this.b * d2)) {
-            return false;
-        }
-        if (this.c > 0.0f && (double)am2.cB < (double)this.c * d2) {
-            return false;
-        }
-        if (this.d > 0.0f && (double)am2.cu < (double)this.d * d2) {
-            return false;
-        }
-        if (this.e > 0.0f && (double)am2.cx < (double)this.e * d2) {
-            return false;
-        }
-        if (this.f > 0 && (double)am2.cE < (double)this.f * d2) {
-            return false;
-        }
-        if (!this.f(am2)) {
-            return false;
-        }
-        return this.k.c() || com.corrodinggames.rts.game.units.custom.e_.f.a(this.k, am2, d2);
-    }
 
-    @Override
     public boolean b(am am2) {
         if (this.b > 0 && !am2.bX.a((double)this.b)) {
             return false;
@@ -341,13 +255,6 @@ implements Comparable {
         return this.k.c() || com.corrodinggames.rts.game.units.custom.e_.f.b(this.k, am2);
     }
 
-    public boolean a(am am2, am am3) {
-        boolean bl2 = false;
-        if (!this.k.c() && com.corrodinggames.rts.game.units.custom.e_.f.a(this.k, am2, am3)) {
-            bl2 = true;
-        }
-        return bl2;
-    }
 
     public static void d(am am2) {
         if (am2.cB < 0.0f) {
@@ -379,20 +286,7 @@ implements Comparable {
         }
     }
 
-    public int c(int n2) {
-        if (this.h != 0) {
-            n2 &= ~this.h;
-        }
-        if (this.g != 0) {
-            n2 |= this.g;
-        }
-        return n2;
-    }
 
-    public static boolean a(int n2, int n3) {
-        int n4 = 1 << n3;
-        return (n2 & n4) != 0;
-    }
 
     public boolean f(am am2) {
         if (this.i != 0 && !com.corrodinggames.rts.game.units.custom.d_.b.b(am2.cF, this.i)) {
@@ -409,7 +303,6 @@ implements Comparable {
         return (n3 & n2) != 0;
     }
 
-    @Override
     public void a(am am2) {
         am2.bX.o -= (double)this.b;
         am2.cB -= this.c;
@@ -423,64 +316,9 @@ implements Comparable {
         com.corrodinggames.rts.game.units.custom.d_.b.d(am2);
     }
 
-    @Override
-    public void a(am am2, double d2) {
-        am2.bX.o -= (double)this.b * d2;
-        am2.cB = (float)((double)am2.cB - (double)this.c * d2);
-        am2.cu = (float)((double)am2.cu - (double)this.d * d2);
-        am2.cx = (float)((double)am2.cx - (double)this.e * d2);
-        am2.cE = (int)((double)am2.cE - (double)this.f * d2);
-        this.e(am2);
-        if (!this.k.c()) {
-            com.corrodinggames.rts.game.units.custom.e_.f.b(this.k, am2, d2);
-        }
-        com.corrodinggames.rts.game.units.custom.d_.b.d(am2);
-    }
 
-    public void g(am am2) {
-        if (this.b > 0) {
-            am2.bX.b(this.b);
-        } else {
-            am2.bX.o += (double)this.b;
-        }
-        am2.cB += this.c;
-        am2.cu += this.d;
-        am2.cx += this.e;
-        am2.cE += this.f;
-        this.e(am2);
-        if (!this.k.c()) {
-            com.corrodinggames.rts.game.units.custom.e_.f.d(this.k, am2);
-        }
-        com.corrodinggames.rts.game.units.custom.d_.b.d(am2);
-    }
 
-    public void h(am am2) {
-        am2.bX.o += (double)this.b;
-        am2.cB += this.c;
-        am2.cu += this.d;
-        am2.cx += this.e;
-        am2.cE += this.f;
-        this.e(am2);
-        if (!this.k.c()) {
-            com.corrodinggames.rts.game.units.custom.e_.f.d(this.k, am2);
-        }
-        com.corrodinggames.rts.game.units.custom.d_.b.d(am2);
-    }
 
-    public void a(am am2, double d2, boolean bl2) {
-        if (bl2) {
-            am2.bX.o += (double)this.b * d2;
-        }
-        am2.cB = (float)((double)am2.cB + (double)this.c * d2);
-        am2.cu = (float)((double)am2.cu + (double)this.d * d2);
-        am2.cx = (float)((double)am2.cx + (double)this.e * d2);
-        am2.cE = (int)((double)am2.cE + (double)this.f * d2);
-        this.e(am2);
-        if (!this.k.c()) {
-            com.corrodinggames.rts.game.units.custom.e_.f.c(this.k, am2, d2);
-        }
-        com.corrodinggames.rts.game.units.custom.d_.b.d(am2);
-    }
 
     public boolean c() {
         if (this == a) {
@@ -521,9 +359,6 @@ implements Comparable {
         return ae2.a();
     }
 
-    public void a(ae ae2, boolean bl2, boolean bl3, int n2, boolean bl4, am am2, int n3) {
-        this.b(ae2, bl2, bl3, n2, bl4, am2, n3);
-    }
 
     private void a(ae ae2, boolean bl2, boolean bl3, int n2, boolean bl4) {
         this.b(ae2, bl2, bl3, n2, bl4, null, 0);
@@ -565,153 +400,19 @@ implements Comparable {
         ae2.a(string2);
     }
 
-    public b i(am am2) {
-        b b2 = new b();
-        if (this.b > 0 && am2.bX.o < (double)this.b) {
-            b2.b = this.b - (int)am2.bX.o;
-        }
-        if (!this.k.c()) {
-            b2.k = this.k.a(am2);
-        }
-        return b2;
-    }
 
-    public String a(am am2, int n2, boolean bl2) {
-        String string2;
-        String string3 = null;
-        String string4 = ", ";
-        int n3 = 0;
-        if (this.b > 0 && n3 < n2 && am2.bX.o < (double)this.b) {
-            if (string3 == null) {
-                string3 = "";
-            }
-            string3 = string3 + "credits" + string4;
-            ++n3;
-        }
-        if (!this.k.c() && (string2 = this.k.a(am2, string4, n2, bl2)) != null) {
-            if (string3 == null) {
-                string3 = "";
-            }
-            string3 = string3 + string2;
-        }
-        if (string3 == null) {
-            return null;
-        }
-        string3 = com.corrodinggames.rts.gameFramework.f.a(string3, string4);
-        return string3;
-    }
 
     public int a(b b2) {
         return this.b - b2.b;
     }
 
-    public static void a(as as2, b b2) throws IOException {
-        as2.a(b2 != null);
-        if (b2 != null) {
-            b2.a(as2);
-        }
-    }
 
-    public void a(as as2) throws IOException {
-        boolean bl2 = false;
-        boolean bl3 = false;
-        if (this.c != 0.0f || this.d != 0.0f || this.e != 0.0f || this.f != 0) {
-            bl2 = true;
-        }
-        if (this.g != 0 || this.h != 0 || this.i != 0 || this.j != 0) {
-            bl2 = true;
-        }
-        if (!this.k.c()) {
-            bl3 = true;
-        }
-        byte by = 0;
-        if (bl2) {
-            by = (byte)(by | 1);
-        }
-        if (bl3) {
-            by = (byte)(by | 2);
-        }
-        as2.c(by);
-        as2.a(this.b);
-        if (bl2) {
-            as2.a(this.c);
-            as2.a(this.d);
-            as2.a(this.e);
-            as2.a(this.f);
-            as2.a(this.g);
-            as2.a(this.h);
-            as2.a(this.i);
-            as2.a(this.j);
-        }
-        if (bl3) {
-            this.k.a(as2);
-        }
-    }
 
-    public static b a(k k2) throws IOException {
-        boolean bl2 = k2.e();
-        if (bl2) {
-            return com.corrodinggames.rts.game.units.custom.d_.b.b(k2);
-        }
-        return null;
-    }
 
-    public static b b(k k2) throws IOException {
-        b b2 = new b();
-        byte by = k2.d();
-        boolean bl2 = com.corrodinggames.rts.game.units.custom.d_.b.b(by, 1);
-        boolean bl3 = com.corrodinggames.rts.game.units.custom.d_.b.b(by, 2);
-        b2.b = k2.f();
-        if (bl2) {
-            b2.c = k2.g();
-            b2.d = k2.g();
-            b2.e = k2.g();
-            b2.f = k2.f();
-            b2.g = k2.f();
-            b2.h = k2.f();
-            b2.i = k2.f();
-            b2.j = k2.f();
-        }
-        if (bl3) {
-            b2.k = new com.corrodinggames.rts.game.units.custom.e_.f();
-            b2.k.a(k2);
-        }
-        return b2;
-    }
 
-    public boolean b(am am2, boolean bl2) {
-        if (this.c(am2, bl2)) {
-            this.d(am2, bl2);
-            return true;
-        }
-        return false;
-    }
 
-    public boolean c(am am2, boolean bl2) {
-        if (this.b > 0 && !am2.bX.g(this.b)) {
-            return false;
-        }
-        if (bl2) {
-            return an.c(am2, this);
-        }
-        return this.b(am2);
-    }
 
-    public void d(am am2, boolean bl2) {
-        am2.bX.p -= (double)this.b;
-        am2.bX.q = 0;
-        if (bl2) {
-            an.a(am2, this);
-        }
-    }
 
-    public void e(am am2, boolean bl2) {
-        am2.bX.p += (double)this.b;
-        am2.bX.q = 0;
-        if (bl2) {
-            an.b(am2, this);
-        }
-    }
 
     public static boolean b(b b2, b b3) {
         if (b3 == b2) {
@@ -742,21 +443,6 @@ implements Comparable {
         return this.k.c() || b2.k.c() || this.k.e(b2.k);
     }
 
-    public boolean c(b b2) {
-        if (this.b > 0 && b2.b > 0) {
-            return true;
-        }
-        if (this.d > 0.0f && b2.d > 0.0f) {
-            return true;
-        }
-        if (this.e > 0.0f && b2.e > 0.0f) {
-            return true;
-        }
-        if (this.f > 0 && b2.f > 0) {
-            return true;
-        }
-        return !this.k.c() && !b2.k.c() && this.k.f(b2.k);
-    }
 
     public /* synthetic */ int compareTo(Object object) {
         return this.a((b)object);

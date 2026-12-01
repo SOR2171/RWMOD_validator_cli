@@ -22,12 +22,6 @@ RandomAccess {
     public int a;
     transient Object[] b;
 
-    public m(int n2) {
-        if (n2 < 0) {
-            throw new IllegalArgumentException("capacity < 0: " + n2);
-        }
-        this.b = n2 == 0 ? x.g : new Object[n2];
-    }
 
     public m() {
         this.b = x.g;
@@ -37,16 +31,6 @@ RandomAccess {
         return this.b;
     }
 
-    public m(Collection<? extends E> collection) {
-        Object[] objectArray = collection.toArray();
-        if (objectArray.getClass() != Object[].class) {
-            Object[] objectArray2 = new Object[objectArray.length];
-            System.arraycopy(objectArray, 0, objectArray2, 0, objectArray.length);
-            objectArray = objectArray2;
-        }
-        this.b = objectArray;
-        this.a = objectArray.length;
-    }
 
     @Override
     public boolean add(E object) {
@@ -175,10 +159,6 @@ RandomAccess {
         return (E) this.b[n2];
     }
 
-    @SuppressWarnings("unchecked")
-    public final E a(int n2) {
-        return (E) this.b[n2];
-    }
 
     @Override
     public int size() {
@@ -259,31 +239,7 @@ RandomAccess {
         return (E) object;
     }
 
-    @SuppressWarnings("unchecked")
-    public E b() {
-        Object[] objectArray = this.b;
-        int n2 = this.a;
-        int n3 = n2 - 1;
-        if (n2 == 0) {
-            m.a(n3, n2);
-        }
-        Object object = objectArray[n3];
-        objectArray[--n2] = null;
-        this.a = n2;
-        ++this.modCount;
-        return (E) object;
-    }
 
-    @SuppressWarnings("unchecked")
-    public E c() {
-        Object[] objectArray = this.b;
-        int n2 = this.a;
-        int n3 = n2 - 1;
-        Object object = objectArray[n3];
-        objectArray[--n2] = null;
-        this.a = n2;
-        return (E) object;
-    }
 
     @Override
     public boolean remove(Object object) {

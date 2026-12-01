@@ -3,20 +3,15 @@
  */
 package com.corrodinggames.rts.game.units.custom.a_.a_;
 
-import android.graphics.PointF;
-import com.corrodinggames.rts.game.units.a_.s;
-import com.corrodinggames.rts.game.units.am;
 import com.corrodinggames.rts.game.units.custom.a_.a;
 import com.corrodinggames.rts.game.units.custom.a_.d;
 import com.corrodinggames.rts.game.units.custom.bo;
 import com.corrodinggames.rts.game.units.custom.bp;
 import com.corrodinggames.rts.game.units.custom.g;
 import com.corrodinggames.rts.game.units.custom.h;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.logicBooleans.LogicBoolean;
 import com.corrodinggames.rts.gameFramework.utility.ab;
-import com.corrodinggames.rts.gameFramework.utility.m;
 
 public class o
 extends a {
@@ -56,52 +51,5 @@ extends a {
         }
     }
 
-    @Override
-    public boolean a(j j2, s s2, PointF pointF, am am2, int n2) {
-        am am3;
-        int n3;
-        if (this.b != 0) {
-            block0: for (n3 = 0; n3 < this.b; ++n3) {
-                if (j2.B.size() <= 0) continue;
-                for (int i2 = j2.B.size() - 1; i2 >= 0; --i2) {
-                    am am4 = (am)j2.B.get(i2);
-                    if (am4 == null) {
-                        com.corrodinggames.rts.gameFramework.l.b("deleteNumUnitsFromTransport unit==null");
-                        continue;
-                    }
-                    if (this.c != null && !com.corrodinggames.rts.game.units.custom.g.a(this.c, am4.de())) continue;
-                    j2.B.remove(i2);
-                    j2.D(am4);
-                    if (am4 == null) continue block0;
-                    am4.ci();
-                    continue block0;
-                }
-            }
-        }
-        if (this.a != null) {
-            m<am> m2 = new m<>();
-            this.a.a(m2, j2.bX, j2, false);
-            for (am am4 : m2) {
-                am4.eo = j2.eo;
-                am4.ep = j2.ep;
-                am4.eq = j2.eq;
-                j2.C(am4);
-            }
-        }
-        if (this.d) {
-            j2.L();
-        }
-        if (this.e) {
-            for (n3 = j2.B.size() - 1; n3 >= 0; --n3) {
-                if (this.f != -1 && this.f != n3) continue;
-                boolean bl2 = j2.B.size() % 2 == 0;
-                j2.a((am)j2.B.get(n3), true, bl2);
-            }
-        }
-        if (this.g != null && (am3 = this.g.readUnit(j2)) != null && am3.bL && j2.d(am3, true)) {
-            j2.C(j2);
-        }
-        return true;
-    }
 }
 

@@ -4,7 +4,6 @@
 package com.corrodinggames.rts.game.units.custom.a_;
 
 import com.corrodinggames.rts.game.units.a_.a;
-import com.corrodinggames.rts.game.units.am;
 
 public class b
 extends a {
@@ -16,25 +15,9 @@ extends a {
         this.b = a2;
     }
 
-    @Override
-    public boolean b(am am2) {
-        return this.b.b(am2);
-    }
 
-    @Override
-    public String c(am am2) {
-        return this.b.c(am2);
-    }
 
-    @Override
-    public boolean a(am am2, boolean bl2) {
-        return this.b.a(am2, bl2);
-    }
 
-    @Override
-    public boolean d(am am2) {
-        return this.b.d(am2);
-    }
 
     @Override
     public com.corrodinggames.rts.game.units.custom.d_.b a() {
@@ -52,9 +35,5 @@ extends a {
         return this.b.b();
     }
 
-    @Override
-    public void a(am am2, am am3) {
-        this.b.a(am2, am3);
-    }
 }
 

@@ -19,17 +19,57 @@ Standalone pure-JDK mod loader and specification validator extracted from **Rust
 
 ## Build & Run
 
-From the `rwmod-validator/` directory:
+### Quick Wrapper Scripts (`rwmod-validator.bat` / `rwmod-validator.sh`)
+
+Thin shortcuts that forward a single target path to Gradle's `validate` task (`-Pmod=...`). When invoked with no arguments (or double-clicked), they validate the parent directory of this repository (`..`). `rwmod-validator.bat` switches the Windows console code page to UTF-8 (`65001`) while running and restores it afterward.
+
+```powershell
+# Windows (PowerShell / CMD, or drag-and-drop a .rwmod/folder onto rwmod-validator.bat)
+.\rwmod-validator.bat "D:\Programs\Rusted Warfare\mods\units\AI-Revival_V8"
+
+# Validate the parent directory (..\)
+.\rwmod-validator.bat
+```
+
+```bash
+# Linux / macOS / Git Bash
+./rwmod-validator.sh "/path/to/my_mod.rwmod"
+
+# Validate the parent directory (../)
+./rwmod-validator.sh
+```
+
+For extra flags (`-PcoreAssets`, `-PcoreUnits`, `-PgameVersion`, `-PstrictWorkshop`, `-Pjson`, `-Pverbose`), invoke `./gradlew` / `.\gradlew.bat` directly as shown below.
+
+### Gradle (Recommended)
+
+Validate a `.rwmod` archive or mod root directory with a single parameter (`-Pmod` or `-Ptarget`). Gradle compiles automatically and auto-detects `--core-assets` by walking up ancestor directories for `assets/units` (or reading `RW_CORE_ASSETS` / `-PcoreAssets`):
+
+```powershell
+.\gradlew.bat -q validate -Pmod="D:\Programs\Rusted Warfare\mods\units\AI-Revival_V8"
+```
+
+Optional properties for `validate`:
+- `-PcoreAssets="<dir>"` — Override extracted game `assets/` directory
+- `-PcoreUnits="<dir>"` — Override extracted game `units/` directory directly
+- `-PgameVersion="1.15"` — Simulated RW version for `[mod]minVersion` checks
+- `-PstrictWorkshop=true` — Require root `mod-info.txt` and `[mod]title`
+- `-Pjson=true` — Emit structured JSON report
+- `-Pverbose=true` — Include detailed internal loader logs
+
+Build an executable JAR (`build/libs/rwmod-validator-1.0.0.jar`) and run it directly:
+
+```powershell
+.\gradlew.bat jar
+java -Xmx512m -jar build\libs\rwmod-validator-1.0.0.jar --core-assets "D:\Programs\Rusted Warfare\assets" "D:\Programs\Rusted Warfare\mods\units\AI-Revival_V8"
+```
+
+### Manual `javac` / `java`
 
 ```bash
 mkdir -p out
 find src -name "*.java" | sort > sources.txt
 javac -J-Xmx768m -encoding UTF-8 -nowarn -d out @sources.txt
-```
-
-Validate one or more `.rwmod` archives or mod directories:
-
-```bash
 java -Xmx512m -cp out com.corrodinggames.rts.validator.Main [options] <mod-path...>
 ```
 
@@ -66,6 +106,16 @@ if (!report.isValid()) {
 ```
 
 ## Running Tests
+
+With Gradle:
+
+```powershell
+.\gradlew.bat check
+# Or include real game core-assets tests:
+.\gradlew.bat check -PcoreAssets="D:\Programs\Rusted Warfare\assets"
+```
+
+Or manually with `javac`:
 
 ```bash
 mkdir -p out test_out

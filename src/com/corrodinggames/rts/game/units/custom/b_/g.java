@@ -5,9 +5,7 @@ package com.corrodinggames.rts.game.units.custom.b_;
 
 import com.corrodinggames.rts.game.units.custom.b_.c;
 import com.corrodinggames.rts.game.units.custom.b_.d;
-import com.corrodinggames.rts.game.units.custom.b_.f;
 import com.corrodinggames.rts.game.units.custom.bo;
-import com.corrodinggames.rts.game.units.custom.j;
 import com.corrodinggames.rts.game.units.custom.l;
 import com.corrodinggames.rts.game.units.custom.t;
 import com.corrodinggames.rts.gameFramework.utility.m;
@@ -36,9 +34,5 @@ extends t {
         }
     }
 
-    public void a(j j2, float f2, float f3) {
-        c.i.a(f2, f3);
-        c.a(j2, 0.0f, f.f, this.b, c.i);
-    }
 }
 

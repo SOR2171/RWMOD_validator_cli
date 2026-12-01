@@ -1,6 +1,5 @@
 package com.corrodinggames.rts.gameFramework.d;
 
-import com.corrodinggames.rts.gameFramework.w;
 
 public class c {
     public static g[] s = new g[20];
@@ -35,34 +34,6 @@ public class c {
         return -1;
     }
 
-    public void a() {}
-    public void b() {}
-    public void b(h p) {}
-    public e a(h p) { return null; }
-    public void a(float x, float y, float z) {}
-    public void a(float x, float y, float z, float dx, float dy) {}
-    public e b(float x, float y, float z) { return null; }
-    public e c(float x, float y, float z) { return null; }
-    public e a(float x, float y, float z, float dx, float dy, float dz) { return null; }
-    public e a(float x, float y, float z, float size) { return null; }
-    public e a(float x, float y, float z, float a, int color) { return null; }
-    public e b(float x, float y, float z, float a, int color) { return null; }
-    public e a(float x, float y, float z, float a, int b, int c) { return null; }
     public e c(float x, float y, float z, float a, int color) { return null; }
-    public static void a(e eff, w obj) {}
-    public e a(w obj, int n) { return null; }
-    public e a(w obj, int n, float f) { return null; }
-    public e a(float x, float y, float z, int n) { return null; }
-    public e b(float x, float y, float z, int n) { return null; }
-    public e b(float x, float y, float z, float size) { return null; }
     public e a(float x, float y, float z, int n, float f1, float f2) { return null; }
-    public void a(float x, float y, float z, int n, float f1, float f2, float f3) {}
-    public e c(float x, float y, float z, int n) { return null; }
-    public e d(float x, float y, float z, int n) { return null; }
-    public e d(float x, float y, float z) { return null; }
-    public e e(float x, float y, float z) { return null; }
-    public e b(float x, float y, float z, float a, float b) { return null; }
-    public e f(float x, float y, float z) { return null; }
-    public e a(float x, float y, float z, d type, boolean b, h prio) { return null; }
-    public e b(float x, float y, float z, d type, boolean b, h prio) { return null; }
 }

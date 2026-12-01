@@ -20,7 +20,6 @@ public final class u extends AbstractList<am> implements Serializable, Cloneable
         c[b++] = u;
         return true;
     }
-    public void b(am u) { a(u); }
     @Override public am get(int idx) { return c[idx]; }
     @Override public int size() { return b; }
     @Override public boolean add(am u) { return a(u); }

@@ -1,18 +1,11 @@
 package com.corrodinggames.rts.game;
 
 import android.graphics.Color;
-import com.corrodinggames.rts.game.units.am;
-import com.corrodinggames.rts.game.units.custom.bh;
 import com.corrodinggames.rts.game.units.custom.bi;
 import com.corrodinggames.rts.game.units.custom.bp;
-import com.corrodinggames.rts.game.units.custom.d_.b;
 import com.corrodinggames.rts.game.units.custom.z;
-import com.corrodinggames.rts.gameFramework.j_.as;
-import com.corrodinggames.rts.gameFramework.j_.k;
-import com.corrodinggames.rts.gameFramework.l;
 import com.corrodinggames.rts.gameFramework.m.e;
 import com.corrodinggames.rts.gameFramework.utility.m;
-import java.io.IOException;
 
 public class g {
     public static final g a = new g();
@@ -127,63 +120,7 @@ public class g {
     public m<h> bf = null;
     public m<h> bg = null;
 
-    public z a(am var1) {
-        m<h> var2 = this.bg;
-        if (var2 != null && var2.a > 0) {
-            for (h var4 : var2) {
-                if (var4.a(var1) && var4.g != null) {
-                    return var4.g;
-                }
-            }
-        }
-        return null;
-    }
 
-    public float a(am var1, float var2, boolean var3) {
-        m<h> var4 = !var3 ? this.be : this.bf;
-        if (var4 != null && var4.a > 0) {
-            for (h var6 : var4) {
-                if (var6.a(var1)) {
-                    float var7;
-                    if (!var3) {
-                        if (var6.e != null) {
-                            var6.e.h(var1);
-                        }
-                        var7 = var6.c;
-                    } else {
-                        if (var6.f != null) {
-                            var6.f.h(var1);
-                        }
-                        var7 = var6.d;
-                    }
-                    var2 *= var7;
-                }
-            }
-        }
-        return var2;
-    }
 
-    public static void a(g var0, as var1) throws IOException {
-        if (var0 == a) {
-            var1.c(0);
-        } else if (var0 instanceof bh) {
-            var1.c(1);
-            bh.a((bh)var0, var1);
-        } else {
-            com.corrodinggames.rts.gameFramework.l.g("writeOutLink: Unhandled projectile type");
-            var1.c(0);
-        }
-    }
 
-    public static g a(k var0) throws IOException {
-        byte var1 = var0.d();
-        if (var1 == 0) {
-            return a;
-        }
-        if (var1 == 1) {
-            g var2 = bh.b(var0);
-            return var2 == null ? a : var2;
-        }
-        throw new IOException("Unknown projectile type:" + var1);
-    }
 }
