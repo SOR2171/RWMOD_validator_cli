@@ -15,13 +15,16 @@ Standalone pure-JDK mod loader and specification validator extracted from **Rust
 - `src/com/corrodinggames/rts/validator/` — Standalone public API & CLI (`Main`, `RwModValidator`, `ValidationOptions`, `ValidationReport`).
 - `src/com/corrodinggames/rts/gameFramework/` & `src/com/corrodinggames/rts/game/` — Extracted mod-loading, INI parsing, `LogicBoolean`, and unit validation classes alongside pure-JDK replacements/stubs for non-validation subsystems.
   - Note: Subpackages that collided with same-named classes under Java JLS 7.1 were suffixed with `_` (for example `gameFramework.f_`, `gameFramework.j_`, `game.units.custom.a_`, `b_`, `c_`, `d_`, `e_`, `f_`).
+- `assets/` — Bundled core unit assets (`assets/units/`) from **Rusted Warfare 1.15**, used as the fallback `--core-assets` directory.
 - `test/com/corrodinggames/rts/validator/ValidatorSelfTest.java` — Self-contained pure-JDK regression suite covering valid mods, Workshop rules, INI errors, asset errors, and CLI exit codes.
 
 ## Build & Run
 
 ### Quick Wrapper Scripts (`rwmod-validator.bat` / `rwmod-validator.sh`)
 
-Thin shortcuts that invoke Gradle's `validate` task. When invoked with no arguments (or double-clicked), they run `gradlew -q validate` directly with no parameters, which defaults the target mod to the parent directory (`..`) and uses the repository's bundled `assets/` as fallback core-assets.
+Thin shortcuts that invoke Gradle's `validate` task. When invoked with no arguments (or double-clicked), they run `gradlew -q validate` directly with no parameters, which defaults the target mod to the parent directory (`..`) and uses the repository's bundled `assets/` (Rusted Warfare 1.15) as fallback core-assets.
+
+> **Note:** When this repository is placed inside a mod directory and used to validate `..`, `assets/units/` is also scanned as a required part of loading, so `Units Loaded` includes a fixed baseline of Rusted Warfare 1.15 core units (`122` loaded units) on top of the mod's own units.
 
 ```powershell
 # Windows (PowerShell / CMD, or drag-and-drop a .rwmod/folder onto rwmod-validator.bat)
@@ -43,7 +46,7 @@ For extra flags (`-PcoreAssets`, `-PcoreUnits`, `-PgameVersion`, `-PstrictWorksh
 
 ### Gradle (Recommended)
 
-Validate a `.rwmod` archive or mod root directory (`-Pmod` or `-Ptarget`, defaulting to `..` when omitted). Gradle compiles automatically and resolves `--core-assets` in order: `-PcoreAssets`, `RW_CORE_ASSETS`, walking up ancestor directories for `assets/units`, and finally the repository's bundled `assets/` directory:
+Validate a `.rwmod` archive or mod root directory (`-Pmod` or `-Ptarget`, defaulting to `..` when omitted). Gradle compiles automatically and resolves `--core-assets` in order: `-PcoreAssets`, `RW_CORE_ASSETS`, walking up ancestor directories for `assets/units`, and finally the repository's bundled `assets/` directory (Rusted Warfare 1.15):
 
 ```powershell
 # Validate parent directory (..\) with bundled assets/ fallback:
