@@ -10,6 +10,7 @@ build/
 /target/
 target/
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 
 # Logs, caches & temporary files
 *.log
