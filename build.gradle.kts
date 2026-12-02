@@ -91,18 +91,21 @@ fun detectCoreAssetsDir(modPath: String?): String? {
 
 tasks.register<JavaExec>("validate") {
     group = "application"
-    description = "Validates a .rwmod file or mod folder with a single parameter: -Pmod=<path> (auto-detects game assets/ from parent directories or RW_CORE_ASSETS)."
+    description = "Validates a .rwmod file or mod folder (-Pmod=<path>, defaults to parent directory ..; auto-detects game assets/ from -PcoreAssets, RW_CORE_ASSETS, ancestor directories, or bundled assets/)."
     classpath = sourceSets.main.get().runtimeClasspath
     mainClass.set("com.corrodinggames.rts.validator.Main")
     jvmArgs(commonJvmArgs)
 
     doFirst {
-        val modPath = modProp.orNull
-        if (modPath.isNullOrEmpty()) {
-            if (args.isNotEmpty()) {
-                return@doFirst
-            }
-            throw GradleException("Missing -Pmod=<rwmod-or-mod-dir>. Example: .\\gradlew.bat -q validate -Pmod=\"D:\\Programs\\Rusted Warfare\\mods\\units\\AI-Revival_V8\"")
+        val rawModPath = modProp.orNull
+        if (rawModPath.isNullOrEmpty() && args.isNotEmpty()) {
+            return@doFirst
+        }
+        val modPath = if (!rawModPath.isNullOrEmpty()) {
+            rawModPath
+        } else {
+            projectDir.parentFile?.absolutePath
+                ?: throw GradleException("Cannot resolve default mod directory (parent of ${projectDir.absolutePath}).")
         }
 
         val cliArgs = mutableListOf<String>()
@@ -116,6 +119,12 @@ tasks.register<JavaExec>("validate") {
         }
         if (resolvedCoreAssets.isNullOrEmpty() && coreUnitsProp.orNull.isNullOrEmpty()) {
             resolvedCoreAssets = detectCoreAssetsDir(modPath)
+        }
+        if (resolvedCoreAssets.isNullOrEmpty() && coreUnitsProp.orNull.isNullOrEmpty()) {
+            val bundledAssets = File(projectDir, "assets")
+            if (File(bundledAssets, "units").isDirectory) {
+                resolvedCoreAssets = bundledAssets.absolutePath
+            }
         }
 
         if (!resolvedCoreAssets.isNullOrEmpty()) {

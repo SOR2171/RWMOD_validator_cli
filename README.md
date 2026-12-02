@@ -21,13 +21,13 @@ Standalone pure-JDK mod loader and specification validator extracted from **Rust
 
 ### Quick Wrapper Scripts (`rwmod-validator.bat` / `rwmod-validator.sh`)
 
-Thin shortcuts that forward a single target path to Gradle's `validate` task (`-Pmod=...`). When invoked with no arguments (or double-clicked), they validate the parent directory of this repository (`..`).
+Thin shortcuts that invoke Gradle's `validate` task. When invoked with no arguments (or double-clicked), they run `gradlew -q validate` directly with no parameters, which defaults the target mod to the parent directory (`..`) and uses the repository's bundled `assets/` as fallback core-assets.
 
 ```powershell
 # Windows (PowerShell / CMD, or drag-and-drop a .rwmod/folder onto rwmod-validator.bat)
 .\rwmod-validator.bat "path\to\your\mod\folder"
 
-# Validate the parent directory (..\)
+# Validate the parent directory (..\) using Gradle's no-arg defaults
 .\rwmod-validator.bat
 ```
 
@@ -35,7 +35,7 @@ Thin shortcuts that forward a single target path to Gradle's `validate` task (`-
 # Linux / macOS / Git Bash
 ./rwmod-validator.sh "/path/to/my_mod.rwmod"
 
-# Validate the parent directory (../)
+# Validate the parent directory (../) using Gradle's no-arg defaults
 ./rwmod-validator.sh
 ```
 
@@ -43,9 +43,13 @@ For extra flags (`-PcoreAssets`, `-PcoreUnits`, `-PgameVersion`, `-PstrictWorksh
 
 ### Gradle (Recommended)
 
-Validate a `.rwmod` archive or mod root directory with a single parameter (`-Pmod` or `-Ptarget`). Gradle compiles automatically and auto-detects `--core-assets` by walking up ancestor directories for `assets/units` (or reading `RW_CORE_ASSETS` / `-PcoreAssets`):
+Validate a `.rwmod` archive or mod root directory (`-Pmod` or `-Ptarget`, defaulting to `..` when omitted). Gradle compiles automatically and resolves `--core-assets` in order: `-PcoreAssets`, `RW_CORE_ASSETS`, walking up ancestor directories for `assets/units`, and finally the repository's bundled `assets/` directory:
 
 ```powershell
+# Validate parent directory (..\) with bundled assets/ fallback:
+.\gradlew.bat -q validate
+
+# Or specify a custom mod path:
 .\gradlew.bat -q validate -Pmod="path\to\your\mod\folder"
 ```
 
